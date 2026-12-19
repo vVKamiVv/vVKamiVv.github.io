@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="nocturne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruEKami // Archive</title>
+  <meta name="claude:search" content="TruEKami's developer hub website: a project index of eight repositories covering static recompilations, the Baiser GPU renderers and visual novel engines. Visitors filter projects by route, read each record, follow a dependency constellation, and open live sites or GitHub. It has a dark starfield theme and a light paper theme, a visual novel style dialogue box, and a drop-down terminal. A portfolio or landing page for open source game ports." />
+  <meta name="description" content="TruEKami's developer hub: native static recompilations, the Baiser GPU renderers and visual novel engine work, with links to every project site and repository." />
+  <meta property="og:title" content="TruEKami // Archive" />
+  <meta property="og:description" content="Recompilations, visual novels and GPU renderers by TruEKami (vVKamiVv)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vvkamivv.github.io/" />
+  <meta property="og:image" content="https://vvkamivv.github.io/previews/persona-psp-recomp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="680" />
+  <meta property="og:image:alt" content="Persona running natively on PC: the party before the Agastya Tree." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#080a12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e5c07b' d='M32 2l7 23 23 7-23 7-7 23-7-23-23-7 23-7z'/%3E%3C/svg%3E" />
+  <script>
+    /* Apply the saved theme before first paint. */
+    (function () {
+      try {
+        var t = localStorage.getItem("vvkami-theme");
+        if (t === "paper" || t === "nocturne") document.documentElement.setAttribute("data-skin", t);
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" />
+  <!-- Noto Serif JP is cut down to the characters the site uses. When you add Japanese text
+       (here or in projects.js), add its characters to text= below; missing ones fall back to a system Mincho. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;900&display=swap&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%E2%80%9C%E2%80%9D%E2%80%98%E2%80%99%E2%80%A6%C2%B7%E3%80%81%E3%80%82%E3%80%85%E3%80%87%E3%80%9C%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8B%E3%81%8C%E3%81%8D%E3%81%8F%E3%81%91%E3%81%93%E3%81%95%E3%81%97%E3%81%98%E3%81%99%E3%81%9A%E3%81%9C%E3%81%9D%E3%81%9F%E3%81%A0%E3%81%A1%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%A9%E3%81%AA%E3%81%AB%E3%81%AD%E3%81%AE%E3%81%AF%E3%81%B0%E3%81%B1%E3%81%B2%E3%81%B5%E3%81%B8%E3%81%B9%E3%81%BB%E3%81%BE%E3%81%BF%E3%82%81%E3%82%83%E3%82%84%E3%82%85%E3%82%88%E3%82%89%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%92%E3%82%93%E3%82%A2%E3%82%A4%E3%82%A8%E3%82%AA%E3%82%AB%E3%82%AE%E3%82%AF%E3%82%B0%E3%82%B2%E3%82%B3%E3%82%B8%E3%82%B9%E3%82%BA%E3%82%BC%E3%82%BD%E3%82%BF%E3%83%84%E3%83%89%E3%83%8A%E3%83%8D%E3%83%97%E3%83%99%E3%83%9A%E3%83%9E%E3%83%A0%E3%83%A7%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%B3%E3%83%BB%E3%83%BC%E4%B8%80%E4%B8%89%E4%B8%96%E4%BA%88%E4%BA%8C%E4%BA%BA%E4%BB%8B%E4%BB%A4%E4%BD%BF%E5%83%95%E5%85%A8%E5%85%B7%E5%86%86%E5%8C%96%E5%8E%84%E5%8F%82%E5%8F%8B%E5%90%88%E5%90%8D%E5%90%9B%E5%90%A6%E5%91%8A%E5%91%BD%E5%99%9B%E5%9B%9A%E5%9B%9E%E5%9C%9F%E5%A0%95%E5%A3%B1%E5%A4%89%E5%A4%9C%E5%A4%A7%E5%A4%A9%E5%A4%B1%E5%A5%91%E5%A5%B3%E5%A5%BD%E5%AE%8C%E5%AE%B6%E5%B0%91%E5%B7%AB%E5%B8%B3%E5%B9%BB%E5%BC%90%E5%BD%B1%E5%BD%BC%E6%80%AA%E6%84%9B%E6%88%91%E6%88%BB%E6%89%87%E6%92%83%E6%97%A2%E6%97%A5%E6%98%8E%E6%98%9F%E6%99%B4%E6%9A%81%E6%9B%B8%E6%9C%88%E6%9C%A8%E6%9D%AD%E6%AC%A1%E6%AD%BB%E6%B0%B4%E6%B0%B7%E6%B1%BA%E6%B3%95%E7%81%AB%E7%84%A1%E7%84%B6%E7%88%86%E7%89%A9%E7%8F%BE%E7%90%86%E7%92%B0%E7%94%9F%E7%95%8C%E7%9A%87%E7%9B%AE%E7%9C%9F%E7%9F%A5%E7%A4%BC%E7%A5%9D%E7%A5%9E%E7%A6%8F%E7%AC%91%E7%AC%AC%E7%B4%84%E7%B4%85%E7%B4%A0%E7%B7%8F%E8%82%86%E8%89%AF%E8%93%AE%E8%95%A9%E8%96%84%E8%99%9A%E8%9B%9B%E8%9C%98%E8%A3%82%E8%A6%8B%E8%A6%96%E8%A8%B1%E8%A8%BC%E8%A9%B1%E8%AA%9E%E8%AA%AD%E8%B5%A4%E8%BA%AB%E9%81%93%E9%81%94%E9%87%91%E9%98%BF%E9%9B%B6%E9%9B%BB%E9%A0%83%E9%A3%9F%E9%A7%84%E9%AC%BC%E9%AD%94%E9%BB%8E%E9%BB%92%E9%BD%A3%EF%BC%81%EF%BC%83%EF%BC%8F%EF%BC%9F%EF%BC%BC%EF%BD%9E%EF%BD%B1%EF%BD%B5%EF%BD%B6%EF%BD%B8%EF%BE%80%EF%BE%89%EF%BE%90" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#archive">Skip to the project index</a>
+
+  <!-- Falling-star backdrop. Drawn by app.js; still stars only when motion is reduced. -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Title-card flash for the four-count Easter egg (黒 / 赤) -->
+  <div id="shaft-flash" class="shaft-flash" aria-hidden="true">
+    <span id="shaft-flash-kanji">黒</span>
+  </div>
+
+  <!-- Chapter title card: the hard cut when a route is chosen -->
+  <div id="chapter-card" class="chapter-card" aria-hidden="true">
+    <span id="chapter-kanji" class="chapter-kanji" lang="ja">壱</span>
+    <div class="chapter-text">
+      <span id="chapter-no" class="chapter-no">ROUTE 01</span>
+      <strong id="chapter-title"></strong>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="brand">
+      <div class="brand-text">
+        <div class="brand-name">
+          <span class="jp-mark" lang="ja">真神</span> TruEKami <span class="brand-handle">// vVKamiVv</span>
+        </div>
+        <div class="brand-sub">RECOMPILATION, GPU &amp; VN ARCHIVE</div>
+      </div>
+    </div>
+
+    <nav class="hud-nav" aria-label="Primary">
+      <a href="#archive" class="nav-pill" data-spy="archive">ARCHIVE</a>
+      <a href="#traces" class="nav-pill" data-spy="traces">TRACES</a>
+      <a href="https://github.com/vVKamiVv" target="_blank" rel="noopener" class="nav-pill">GITHUB ↗</a>
+      <button id="theme-toggle" class="nav-pill" type="button" aria-label="Theme: Nocturne. Switch to Paper.">THEME: NOCTURNE</button>
+      <button id="sos-toggle" class="nav-pill nav-pill--sos" type="button" aria-expanded="false" aria-controls="sos-terminal" title="Or press the key left of 1">[SOS // TERM]</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- 第〇一話: title-card hero -->
+    <section class="title-hero" aria-labelledby="hero-title">
+      <div class="hero-index" aria-hidden="true">
+        <span class="kanji-block" lang="ja">黒</span>
+        <span class="episode-tag" lang="ja">第〇一話</span>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-quote" id="hero-quote">
+          “<button id="star-trigger" class="quote-count" type="button"><span class="count" data-n="1">One,</span> <span class="count" data-n="2">two,</span>
+          <span class="count" data-n="3">three,</span> <span class="count" data-n="4">four.</span></button>
+          I've decided. I'll make those stars... <span class="quote-fall">Fall~</span>”
+        </p>
+        <h1 id="hero-title">
+          Games taken apart,<br />
+          rebuilt <span class="hero-accent">native.</span>
+        </h1>
+        <p class="hero-desc">
+          <strong>TruEKami</strong> (<code>vVKamiVv</code>) rebuilds console games as native programs: Persona on the PSP
+          with no emulator, both Persona Q games from the 3DS, and Umineko's Switch release on an engine in Rust. The
+          <strong>Baiser</strong> renderers put the console's graphics chip on a modern GPU.
+        </p>
+
+        <!-- VN choice prompt: jump to one route of the archive. app.js prints the labels from projects.js. -->
+        <div class="vn-choices" role="group" aria-label="Choose a route">
+          <button type="button" class="vn-choice" data-route="vn-research">
+            <span class="choice-label">Route 01 · VN &amp; research</span>
+            <span class="choice-count" data-count="vn-research"></span>
+          </button>
+          <button type="button" class="vn-choice" data-route="recomp">
+            <span class="choice-label">Route 02 · Recompilations</span>
+            <span class="choice-count" data-count="recomp"></span>
+          </button>
+          <button type="button" class="vn-choice" data-route="baiser">
+            <span class="choice-label">Route 03 · Baiser GPU</span>
+            <span class="choice-count" data-count="baiser"></span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="Live sites and numbers">
+        <div class="side-block">
+          <span class="side-label"><span class="on-air-star" aria-hidden="true"></span>ON AIR · LIVE SITES</span>
+          <ul id="live-sites" class="live-sites"></ul>
+        </div>
+        <dl class="telemetry">
+          <div class="telemetry-cell">
+            <dt>PROJECTS</dt>
+            <dd id="stat-count">8</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>STARS</dt>
+            <dd id="stat-stars">–</dd>
+          </div>
+          <div class="telemetry-cell telemetry-cell--wide">
+            <dt>LAST PUSH</dt>
+            <dd id="stat-push">–</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Title reel: every record's title card, passing at one constant speed. Decorative. -->
+    <div class="title-reel" aria-hidden="true"><div id="title-reel" class="reel-track" lang="ja"></div></div>
+
+    <!-- 第〇二話: the archive -->
+    <section id="archive" class="section" aria-labelledby="archive-title">
+      <div class="section-bar">
+        <div class="section-head">
+          <span class="ep-chip" lang="ja" aria-hidden="true">第〇二話</span>
+          <h2 id="archive-title">Project index</h2>
+        </div>
+        <div class="section-actions">
+          <div class="seg" role="group" aria-label="Archive layout">
+            <button class="seg-btn" type="button" data-view="databank" aria-pressed="true">DATA BANK</button>
+            <button class="seg-btn" type="button" data-view="grid" aria-pressed="false">COMPACT GRID</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="path-bar" class="path-bar" role="group" aria-label="Filter projects by route"></div>
+
+      <!-- Mode A: data bank (list · record · dossier) -->
+      <div id="databank-view" class="databank-grid">
+        <nav class="rail" aria-label="Projects">
+          <ul id="project-list" class="project-list"></ul>
+        </nav>
+        <article id="record-card" class="record-card"></article>
+        <aside id="dossier-panel" class="dossier-panel" aria-label="Project dossier"></aside>
+      </div>
+
+      <!-- Mode B: compact grid -->
+      <div id="grid-view" class="compact-grid" hidden></div>
+
+      <noscript>
+        <p class="noscript-note">
+          The project index needs JavaScript. Every project is also listed on
+          <a href="https://github.com/vVKamiVv?tab=repositories">GitHub</a>.
+        </p>
+      </noscript>
+    </section>
+
+    <!-- 第〇三話: trace constellation -->
+    <section id="traces" class="section" aria-labelledby="traces-title">
+      <div class="section-bar">
+        <div class="section-head">
+          <span class="ep-chip" lang="ja" aria-hidden="true">第〇三話</span>
+          <h2 id="traces-title">How the stack connects</h2>
+        </div>
+        <ul class="trace-legend" aria-label="Line styles">
+          <li><span class="legend-line legend-line--runs" aria-hidden="true"></span>draws</li>
+          <li><span class="legend-line legend-line--base" aria-hidden="true"></span>built on</li>
+          <li><span class="legend-line legend-line--sibling" aria-hidden="true"></span>sibling design</li>
+        </ul>
+      </div>
+      <p class="section-note">
+        Tap or hover a star to light its lines. Tap it again to open the record. The foundations are other
+        people's work and link out to them.
+      </p>
+
+      <div id="trace-board" class="trace-board">
+        <svg id="trace-lines" class="trace-lines" aria-hidden="true" focusable="false"></svg>
+      </div>
+      <p id="trace-solo" class="trace-solo" hidden></p>
+    </section>
+
+    <!-- 次回予告: the next-episode card -->
+    <section id="next-episode" class="next-card" aria-labelledby="next-title" hidden>
+      <span class="next-kanji" lang="ja" aria-hidden="true">次回予告</span>
+      <div class="next-body">
+        <span class="section-tag">NEXT EPISODE</span>
+        <h2 id="next-title"></h2>
+        <p id="next-line"></p>
+      </div>
+      <div class="next-actions">
+        <button id="next-open" class="btn" type="button">OPEN THE RECORD</button>
+        <a id="next-repo" class="btn btn--secondary" href="https://github.com/vVKamiVv" target="_blank" rel="noopener">FOLLOW ON GITHUB ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hud-footer">
+    <div class="footer-brand">
+      <span class="jp-mark" lang="ja">真神</span> TruEKami // vVKamiVv
+      <span class="footer-sub">Recompilation, GPU &amp; VN archive</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/vVKamiVv" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://vvkamivv.github.io/Open-Catbox-Project/">Open Catbox</a>
+      <a href="https://vvkamivv.github.io/persona-psp-recomp/">Persona PSP recomp</a>
+      <a href="https://vvkamivv.github.io/BaiserPortableRenderer/">BaiserPortableRenderer</a>
+    </nav>
+    <p class="footer-note">
+      No game data is in any of these repositories. You bring your own copy of each game.
+      <span id="sync-note"></span>
+    </p>
+  </footer>
+
+  <!-- Visual novel dialogue HUD -->
+  <section id="vn-hud" class="vn-hud" aria-label="Developer commentary">
+    <div class="vn-box">
+      <span id="vn-speaker" class="vn-speaker">TruEKami // Narrator</span>
+      <div id="vn-actions" class="vn-actions">
+        <button id="btn-auto" type="button" aria-pressed="false" title="Walk through every project">AUTO</button>
+        <button id="btn-log" type="button">LOG</button>
+        <button id="btn-config" type="button">CONFIG</button>
+        <button id="btn-hide" type="button" aria-controls="vn-hud" aria-expanded="true">HIDE</button>
+      </div>
+      <button id="btn-menu" class="vn-menu" type="button" aria-controls="vn-actions" aria-expanded="false">MENU</button>
+      <button id="vn-advance" class="vn-line" type="button" aria-label="Advance the commentary">
+        <span class="vn-clamp"><span id="vn-text" class="vn-text" aria-hidden="true"></span><span id="vn-caret" class="vn-caret" aria-hidden="true">▼</span></span>
+      </button>
+      <p id="vn-live" class="sr-only" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <button id="vn-reopen" class="vn-reopen" type="button" aria-controls="vn-hud" aria-expanded="false" hidden>VN HUD ▸</button>
+
+  <!-- LOG: the backlog of recent commits -->
+  <dialog id="log-dialog" class="modal-dialog" aria-labelledby="log-title">
+    <div class="modal-head">
+      <strong id="log-title">TEXT BACKLOG // RECENT COMMITS</strong>
+      <button class="ctrl-pill" type="button" data-close>CLOSE</button>
+    </div>
+    <ul id="backlog-list" class="backlog-list"></ul>
+  </dialog>
+
+  <!-- CONFIG -->
+  <dialog id="config-dialog" class="modal-dialog" aria-labelledby="config-title">
+    <div class="modal-head">
+      <strong id="config-title">SYSTEM CONFIG // DISPLAY &amp; MOTION</strong>
+      <button class="ctrl-pill" type="button" data-close>CLOSE</button>
+    </div>
+    <div class="config-grid">
+      <div class="config-row">
+        <span id="cfg-theme-label">Visual theme</span>
+        <div class="seg" role="group" aria-labelledby="cfg-theme-label">
+          <button class="seg-btn" type="button" data-theme-set="nocturne">NOCTURNE</button>
+          <button class="seg-btn" type="button" data-theme-set="paper">PAPER</button>
+        </div>
+      </div>
+      <div class="config-row">
+        <span id="cfg-view-label">Archive layout</span>
+        <div class="seg" role="group" aria-labelledby="cfg-view-label">
+          <button class="seg-btn" type="button" data-view="databank">DATA BANK</button>
+          <button class="seg-btn" type="button" data-view="grid">COMPACT GRID</button>
+        </div>
+      </div>
+      <div class="config-row">
+        <span id="cfg-motion-label">Stars, flash and typing</span>
+        <div class="seg" role="group" aria-labelledby="cfg-motion-label">
+          <button class="seg-btn" type="button" data-motion-set="on">ON</button>
+          <button class="seg-btn" type="button" data-motion-set="reduced">REDUCED</button>
+        </div>
+      </div>
+      <div class="config-row">
+        <span id="cfg-speed-label">Text speed</span>
+        <div class="seg" role="group" aria-labelledby="cfg-speed-label">
+          <button class="seg-btn" type="button" data-speed-set="normal">NORMAL</button>
+          <button class="seg-btn" type="button" data-speed-set="fast">FAST</button>
+          <button class="seg-btn" type="button" data-speed-set="instant">INSTANT</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SOS terminal -->
+  <section id="sos-terminal" class="sos-terminal" role="dialog" aria-modal="true" aria-label="SOS terminal" hidden>
+    <div class="sos-header">
+      <span>SOS_BRIGADE // YUKI.N INTERFACE</span>
+      <span class="sos-hint">help · Tab completes · ↑ recalls · <span id="sos-eggs">secrets 0/0</span></span>
+      <button id="sos-close" type="button">[ESC]</button>
+    </div>
+    <div id="sos-log" class="sos-log" role="log" aria-live="polite"></div>
+    <form id="sos-form" class="sos-form">
+      <label for="sos-input" class="sos-prompt" id="sos-prompt">YUKI.N&gt;</label>
+      <input id="sos-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" />
+    </form>
+  </section>
+
+  <script src="./projects.js"></script>
+  <script src="./github-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
