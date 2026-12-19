@@ -1,0 +1,44 @@
+# GitHub Pages: the hub at the root of vvkamivv.github.io.
+# Every deploy refreshes github-data.js from the GitHub API first (stars, last push, release tags, the LOG's commits),
+# so the schedule keeps the numbers live without committing them back.
+
+name: Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deploy at a time: a second run waits instead of failing
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      # The runner's own Node (20+) is enough: the script needs no packages.
+      # If GitHub cannot be read, deploy the committed numbers rather than nothing.
+      - name: Refresh the GitHub numbers
+        run: node scripts/sync-github.mjs || echo "::warning::Sync failed; deploying the committed github-data.js."
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

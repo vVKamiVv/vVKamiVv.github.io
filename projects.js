@@ -1,0 +1,285 @@
+/**
+ * Curated catalog for TruEKami (vVKamiVv): the handwritten half of the site.
+ * Summaries, VN commentary, routes and trace edges live here.
+ * Stars, dates, release tags and commits come from github-data.js
+ * (written by scripts/sync-github.mjs) and are merged in by app.js.
+ *
+ * Adding Japanese text here? Add its characters to the Noto Serif JP
+ * `&text=` list in index.html too, or they fall back to a system Mincho.
+ */
+window.VVKAMI_PROFILE = {
+  handle: "vVKamiVv",
+  displayName: "TruEKami",
+  jpName: "真神",
+  bio: "One, two, three, four. I've decided. I'll make those stars... Fall~",
+  githubUrl: "https://github.com/vVKamiVv",
+  siteUrl: "https://vvkamivv.github.io/",
+};
+
+/**
+ * The three routes. `label` is the one name used everywhere (hero choices,
+ * archive tabs, dossier); `card` is the longer line on the chapter title card.
+ */
+window.VVKAMI_ARCS = [
+  { path: "vn-research", no: "01", kanji: "壱", short: "VN & research", label: "Route 01 · VN & research", card: "Catbox & visual novel engineering" },
+  { path: "recomp", no: "02", kanji: "弐", short: "Recompilations", label: "Route 02 · Recompilations", card: "Native static recompilations" },
+  { path: "baiser", no: "03", kanji: "参", short: "Baiser GPU", label: "Route 03 · Baiser GPU", card: "The Baiser GPU render stack" },
+];
+
+window.VVKAMI_PROJECTS = [
+  {
+    id: "open-catbox-project",
+    name: "Open-Catbox-Project",
+    plate: "うみねこ",
+    kicker: "CATBOX",
+    path: "vn-research",
+    status: "Active",
+    language: "Rust",
+    platforms: ["Windows", "Linux", "macOS", "Android", "iOS"],
+    repoUrl: "https://github.com/vVKamiVv/Open-Catbox-Project",
+    docsUrl: "https://vvkamivv.github.io/Open-Catbox-Project/",
+    preview: {
+      src: "./previews/open-catbox-project.jpg",
+      width: 1120,
+      height: 630,
+      ratio: "16 / 9",
+      spec: "Launcher window · 1280×720",
+      alt: "The Open Catbox launcher: a language picker, a save slot and a gold Play button over the game's mansion.",
+      caption: "The launcher, ready to play",
+    },
+    summary:
+      "Umineko: The Symphony of Catbox and Dreams, the Switch release, running natively on PC and phones in English. Built on DCNick3's shin engine and developed further here as its own project. You bring your own copy.",
+    vnLine:
+      "Built on the shin engine, in Rust, so the witch's tea party can go on outside the console. You bring your own copy of the game.",
+    tags: ["Visual novel", "Engine", "Reverse engineering"],
+  },
+  {
+    id: "kidoku",
+    name: "Kidoku",
+    plate: "既読",
+    kicker: "VN TRANSLATOR",
+    path: "vn-research",
+    status: "Active",
+    language: "Rust",
+    platforms: ["Windows", "Ollama", "22 engines"],
+    repoUrl: "https://github.com/vVKamiVv/Kidoku",
+    docsUrl: null,
+    summary:
+      "Translates Japanese visual novels on your own PC with local models through Ollama. Text never leaves your machine. Reads 22 engines, among them KiriKiri, BGI, RealLive and Malie.",
+    vnLine:
+      "Pick the game folder, pick a model, press Translate. Each finished line lands in the log like a post in a thread.",
+    tags: ["Visual novel", "Local models", "Slint"],
+  },
+  {
+    id: "bakemonogatari-portable-research",
+    name: "bakemonogatari-portable-research",
+    plate: "化物語",
+    kicker: "ENGINE RESEARCH",
+    path: "vn-research",
+    status: "Research",
+    language: "Rust",
+    platforms: ["PSP source", "Windows"],
+    repoUrl: "https://github.com/vVKamiVv/bakemonogatari-portable-research",
+    docsUrl: null,
+    summary:
+      "Notes and tools on how Bakemonogatari Portable (PSP, 2012) works, toward a native reimplementation of its engine: the Kamimashita Engine. It already plays the game's battles in a window, read straight from your ISO. No game data included.",
+    vnLine:
+      "The engine is called Kamimashita. Every format and battle timing is checked against the PSP's own picture before it counts as done.",
+    tags: ["Monogatari", "PSP", "File formats"],
+  },
+  {
+    id: "persona-psp-recomp",
+    name: "persona-psp-recomp",
+    plate: "ペルソナ",
+    kicker: "PSP RECOMP",
+    path: "recomp",
+    status: "Active",
+    language: "C",
+    platforms: ["Windows", "Linux", "macOS"],
+    repoUrl: "https://github.com/vVKamiVv/persona-psp-recomp",
+    docsUrl: "https://vvkamivv.github.io/persona-psp-recomp/",
+    preview: {
+      src: "./previews/persona-psp-recomp.jpg",
+      width: 1200,
+      height: 680,
+      ratio: "480 / 272",
+      spec: "PSP 480×272 · captured at 4× · 1920×1088",
+      alt: "Persona on PC: the party stands before the Agastya Tree, with the moon phase dial in the corner and a dialogue box below.",
+      caption: "Agastya Tree, drawn by the GPU renderer",
+    },
+    summary:
+      "Shin Megami Tensei: Persona for the PSP, recompiled ahead of time into a native program. No emulator runs it, and a GPU renderer draws it at up to 8 times the PSP's resolution. The launcher builds it from your own disc image.",
+    vnLine:
+      "No emulator in the loop. The PSP's code becomes a native program, and BaiserPortableRenderer draws it at up to 8x.",
+    tags: ["Static recomp", "PSP", "Shin Megami Tensei"],
+  },
+  {
+    id: "new-persona-3d",
+    name: "New-Persona-3D",
+    plate: "ペルソナQ",
+    kicker: "3DS RECOMP",
+    path: "recomp",
+    status: "Active",
+    language: "C",
+    platforms: ["Windows", "3DS source"],
+    repoUrl: "https://github.com/vVKamiVv/New-Persona-3D",
+    docsUrl: null,
+    summary:
+      "Persona Q and Persona Q2 (Nintendo 3DS) running natively on PC: recompiled with 3dsrecomp, run by Zakuro. Both play from a new game through their first labyrinth. True 60 FPS is in progress.",
+    vnLine:
+      "Both games reach their first labyrinth. The current job is true 60 FPS: 60 real updates a second, with no frame interpolation.",
+    tags: ["Static recomp", "3DS", "Persona Q"],
+  },
+  {
+    id: "baiser-portable-renderer",
+    name: "BaiserPortableRenderer",
+    plate: "ベーゼ",
+    plateSub: "PSP",
+    kicker: "PSP GPU",
+    path: "baiser",
+    status: "Active",
+    language: "C",
+    platforms: ["Direct3D 12", "Vulkan", "Metal"],
+    repoUrl: "https://github.com/vVKamiVv/BaiserPortableRenderer",
+    docsUrl: "https://vvkamivv.github.io/BaiserPortableRenderer/",
+    preview: {
+      src: "./previews/baiser-portable-renderer.jpg",
+      width: 1200,
+      height: 680,
+      ratio: "480 / 272",
+      spec: "PSP 480×272 · drawn at 4× · 1920×1088",
+      alt: "The renderer's own demo scene: a glowing crystal over a tiled floor, ringed by dark cubes, under an orange sky.",
+      caption: "bpr_demo, the renderer's own test scene",
+    },
+    summary:
+      "A GPU renderer for PSP static recompilations built on psprecomp. It draws on Direct3D 12, Vulkan or Metal through SDL3, at up to 8 times the PSP's resolution, and checks itself frame by frame against the software rasterizer.",
+    vnLine:
+      "It draws what the PSP's graphics chip was asked to draw, then checks every frame against the software rasterizer.",
+    tags: ["GPU renderer", "SDL3 GPU", "Texture packs"],
+  },
+  {
+    id: "baiser-portable-ge",
+    name: "BaiserPortableGE",
+    plate: "ベーゼ",
+    plateSub: "GE",
+    kicker: "PSP GE LIBRARY",
+    path: "baiser",
+    status: "Active",
+    language: "C",
+    platforms: ["PSP GE", "C library"],
+    repoUrl: "https://github.com/vVKamiVv/BaiserPortableGE",
+    docsUrl: null,
+    summary:
+      "The PSP's graphics chip (the GE) and display as a small C library for any PSP recomp runtime. Its software rasterizer draws by itself, or it hands each primitive to BaiserPortableRenderer.",
+    vnLine:
+      "Lifted out of psprecomp, so a runtime with its own CPU and threads can still run the game's display lists.",
+    tags: ["PSP GE", "Display lists", "Runtime library"],
+  },
+  {
+    id: "baiser-rsx-renderer",
+    name: "BaiserRSXRenderer",
+    plate: "ベーゼ",
+    plateSub: "RSX",
+    kicker: "PS3 RSX",
+    path: "baiser",
+    status: "Early stage",
+    language: "C",
+    platforms: ["PS3 RSX", "SDL3 GPU"],
+    repoUrl: "https://github.com/vVKamiVv/BaiserRSXRenderer",
+    docsUrl: null,
+    summary:
+      "The PS3 sibling of BaiserPortableRenderer, for static recompilations built on ps3recomp. It cannot draw a game yet: it clears render targets, keeps them in step with the PS3's memory and shows finished frames. Shapes, textures and shaders come next.",
+    vnLine:
+      "Next star to pull down from the sky: the PS3's RSX. Today it clears, copies and flips. The plan lists the rest.",
+    nextEpisode: "The PS3's RSX. Today it clears, copies and flips finished frames. Shapes, textures and the game's shaders come next.",
+    tags: ["PS3", "RSX", "ps3recomp"],
+  },
+];
+
+/**
+ * Upstream projects the stack stands on. They are other people's work:
+ * the constellation shows them as dimmer stars that link out.
+ */
+window.VVKAMI_UPSTREAM = [
+  {
+    id: "psprecomp",
+    name: "psprecomp",
+    note: "PSP static recompiler · sp00nznet",
+    url: "https://github.com/sp00nznet/psprecomp",
+    vnLine: "Not mine. sp00nznet's PSP static recompiler, used through a fork whose fixes are offered upstream.",
+  },
+  {
+    id: "sdl3-gpu",
+    name: "SDL3 GPU",
+    note: "Direct3D 12 · Vulkan · Metal",
+    url: "https://wiki.libsdl.org/SDL3/CategoryGPU",
+    vnLine: "Not mine. SDL3's GPU API is how one renderer reaches Direct3D 12, Vulkan and Metal.",
+  },
+  {
+    id: "ps3recomp",
+    name: "ps3recomp",
+    note: "PS3 static recompiler · sp00nznet",
+    url: "https://github.com/sp00nznet/ps3recomp",
+    vnLine: "Not mine. sp00nznet's PS3 static recompiler. BaiserRSXRenderer is being built to draw for it.",
+  },
+  {
+    id: "shin",
+    name: "shin",
+    note: "Umineko engine in Rust · DCNick3",
+    url: "https://github.com/DCNick3/shin",
+    vnLine: "Not mine. DCNick3's shin, the engine Open Catbox grew from before it went its own way.",
+  },
+  {
+    id: "3dsrecomp-zakuro",
+    name: "3dsrecomp + Zakuro",
+    note: "3DS recompiler and runtime · fearkov",
+    url: "https://github.com/fearkov/3dsrecomp",
+    vnLine: "Not mine. fearkov's 3DS recompiler and the Zakuro runtime, tracked through forks with fixes found in Persona Q.",
+  },
+];
+
+/**
+ * Trace Constellation: which star hangs from which.
+ * An edge is only listed when the READMEs say so.
+ *   kind "runs"    : `from` draws for `to`
+ *   kind "base"    : `to` is built on `from` (an upstream project)
+ *   kind "sibling" : same design, different console
+ */
+window.VVKAMI_TRACES = {
+  tiers: [
+    { label: "Layer 00 · Foundations, not mine", nodes: ["psprecomp", "sdl3-gpu", "ps3recomp", "shin", "3dsrecomp-zakuro"] },
+    { label: "Layer 01 · GPU renderers", nodes: ["baiser-portable-renderer", "baiser-rsx-renderer"] },
+    {
+      label: "Layer 02 · Engines & native ports",
+      nodes: ["persona-psp-recomp", "baiser-portable-ge", "open-catbox-project", "new-persona-3d"],
+    },
+  ],
+  edges: [
+    { from: "psprecomp", to: "baiser-portable-renderer", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "sdl3-gpu", to: "baiser-portable-renderer", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "sdl3-gpu", to: "baiser-rsx-renderer", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "ps3recomp", to: "baiser-rsx-renderer", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "psprecomp", to: "persona-psp-recomp", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "psprecomp", to: "baiser-portable-ge", kind: "base", verb: "origin of", verbBack: "lifted from" },
+    { from: "shin", to: "open-catbox-project", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "3dsrecomp-zakuro", to: "new-persona-3d", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "baiser-portable-renderer", to: "persona-psp-recomp", kind: "runs", verb: "draws", verbBack: "drawn by" },
+    { from: "baiser-portable-renderer", to: "baiser-portable-ge", kind: "runs", verb: "GPU backend for", verbBack: "drawn by" },
+    { from: "baiser-portable-renderer", to: "baiser-rsx-renderer", kind: "sibling", verb: "PS3 sibling", verbBack: "PSP sibling" },
+  ],
+  notes: {
+    "baiser-portable-renderer": "PSP GE on the GPU, up to 8x",
+    "baiser-rsx-renderer": "PS3 RSX · early stage",
+    "baiser-portable-ge": "PSP GE display lists",
+    "persona-psp-recomp": "SMT: Persona (PSP)",
+    "open-catbox-project": "Umineko Saku · built on shin",
+    "new-persona-3d": "Persona Q / Q2 (3DS)",
+  },
+};
+
+/** The narrator's opening lines in the VN box. Click the box to advance. */
+window.VVKAMI_INTRO = [
+  "Pick a route, or choose a record and I'll tell you what it is.",
+  "AUTO walks through every record. LOG holds the latest commits.",
+  "The key left of 1 opens the terminal. And if you count to four on the emblem up there... well. You'll see.",
+];
