@@ -36,6 +36,8 @@ jobs:
         run: node scripts/sync-github.mjs || echo "::warning::Sync failed; deploying the committed github-data.js."
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Leave the editor out of the site
+        run: rm -rf tools
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
