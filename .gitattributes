@@ -1,0 +1,2 @@
+# LF everywhere: the terminal editor reads and writes app.js with LF line endings
+* text=auto eol=lf
