@@ -1705,7 +1705,6 @@
     ["trashcan", "Search the one thing a Trailblazer cannot walk past.", "rail"],
     ["kuru", "Make the puppet spin.", "rail"],
     ["coffee", "Accept a cup from the navigator.", "rail"],
-    ["stellaron", "Name the thing sealed inside the Trailblazer.", "rail"],
     ["aha", "Laugh, once.", "rail"],
     ["hack", "Let a certain hacker in.", "rail"],
     ["listen", "Do what Kafka says.", "rail"],
@@ -1777,7 +1776,7 @@
     ["written", "Have your visit written down.", "amph"],
     ["ripples", "Send a ripple out.", "amph"],
     ["demiurge", "Name the thirteenth Titan, the one without a name.", "amph"],
-    ["codes", "Two designations: one for strife, one for love. Type both.", "amph"],
+    ["codes", "Two designations: one for deliverance, one for love. Type both.", "amph"],
     ["aglaea", "Report to the Goldweaver.", "amph"],
     ["castorice", "Stand one step back from the girl by the river.", "amph"],
     ["cipher", "Check your pockets after the cat has gone.", "amph"],
@@ -1811,12 +1810,10 @@
     // Persona 4 Golden
     ["tv", "Watch the TV at midnight.", "inaba"],
     ["glasses", "Put on the glasses.", "inaba"],
-    ["sos", "Send the other kind of SOS.", "inaba"],
     ["junes", "Go where every day is great.", "inaba"],
     ["steak", "Mention steak near the girl in green.", "inaba"],
     ["mysteryfood", "Eat the group's curry.", "inaba"],
     ["teddie", "Call the bear.", "inaba"],
-    ["shadow", "Deny it: that is not you.", "inaba"],
     ["cabbage", "Ask the junior detective what he is buying.", "inaba"],
     ["marie", "Read the poem you were not meant to find.", "inaba"],
     ["weather", "Check the forecast.", "inaba"],
@@ -2314,7 +2311,7 @@
       print("YUKI.N> Hello.");
     },
     sudo() {
-      print("Permission denied. Only the Brigade Chief gets root around here.", "err");
+      print("Permission denied. Only the Brigade Chief and a certain gremlin gets root around here.", "err");
       found("sudo");
     },
     kamimashita() {
@@ -2355,7 +2352,7 @@
     },
     red(arg) {
       print(arg || "No game data is stored in this archive!", "red");
-      print("(Spoken in red. No room left to argue.)", "dim");
+      print("(Said with absolute certainty.)", "dim");
       found("red");
     },
     blue(arg) {
@@ -2398,7 +2395,7 @@
       found("loop");
     },
     rm() {
-      print("rm: nothing to nuke. No copyrighted game data lives here—bring your own dump.", "err");
+      print("rm: nothing to nuke. No copyrighted game data lives here—but good try nintendo.", "err");
       found("rm");
     },
     neofetch() {
@@ -2423,7 +2420,7 @@
     },
     psp() {
       print(["┌──────────────────────────────┐", "│                              │", "│          480 × 272           │", "│                              │", "└──────────────────────────────┘"].join("\n"), "art");
-      print("Every frame starts right here. BaiserPortableRenderer pushes it up to 8×.", "dim");
+      print("Every frame starts right here. BaiserPortableRenderer pushes it up to 8× so go give it a try.", "dim");
       found("psp");
     },
     make(arg) {
@@ -2449,9 +2446,9 @@
       }
       store.set("vvkami-pity", String(pity.five));
       store.set("vvkami-pity4", String(pity.four));
-      print((times === 1 ? `Pity ${pity.five}/90. Zero Stellar Jade harmed. Try \`warp 10\`.` : `Pity ${pity.five}/90. Zero Stellar Jade harmed.`), "dim");
+      print((times === 1 ? `Pity ${pity.five}/90. Try \`warp 10\`.` : `Pity ${pity.five}/90.`), "dim");
       if (best === 5) {
-        print("Gold light! A 5-star—guess the stars actually listened.", "gold");
+        print("The AEON of gambling has blessed you with THEIR gaze!", "gold");
         sky.shower();
       }
       found("warp");
@@ -2478,11 +2475,11 @@
       });
       const next = projects.find((p) => p.nextEpisode);
       if (next) print(`  ○┅┅ Next stop: ${next.name}`, "gold");
-      print("Stand clear of the doors—Pom-Pom's got eyes on the platform.", "dim");
+      print("Attention, passengers. The Express is about to make the jump. Please be seated and hold on!", "dim");
       found("express");
     },
     pompom() {
-      print("POM-POM> Hey! No running in the Parlor Car, pom!");
+      print("POM-POM> Hey! No running in the Parlor Car!");
       print("POM-POM> And quit feeding the terminal! Last time it bit a passenger!");
       found("pompom");
     },
@@ -2521,7 +2518,7 @@
           if (turn >= 16) clearInterval(timer);
         }, 90);
       }
-      print("(Kuru-kuru~! Just a puppet, obviously. Madam Herta's busy doing actual genius work.)", "dim");
+      print("(Kuru-kuru~! Just a puppet, obviously. Did you think the real one would show up? How cute, you are not amusing enough~)", "dim");
       found("kuru");
     },
     coffee() {
@@ -2529,15 +2526,10 @@
       print("(Across the table, Dan Heng silently slides his own mug three inches away.)", "dim");
       found("coffee");
     },
-    stellaron() {
-      print("WARNING: Stellaron resonance detected inside this terminal.", "err");
-      print("Containing it... alright, probably fine. Just don't type `open stellaron`.", "dim");
-      found("stellaron");
-    },
     aha() {
       toggleTheme();
       print("Aha bursts out laughing and flicks the light switch.");
-      print("(That's it. That's the whole bit.)", "dim");
+      print("(That's not even funny...)", "dim");
       found("aha");
     },
     hack() {
@@ -2587,7 +2579,7 @@
     },
     snake() {
       print("~~~~~~~~~~~~~~~~:>", "art");
-      print("(A pale white snake coiled at the shrine. Don't cut it, and definitely don't cut a deal with it.)", "dim");
+      print("(A pale white snake coiled at the shrine. Don't cut it.)", "dim");
       found("snake");
     },
     cat(arg) {
@@ -2603,7 +2595,7 @@
     },
     oshino() {
       print("OSHINO> Hey, looking lively today! Something good happen?");
-      print("OSHINO> Sorry, kid—I don't save people. You save yourself; I just lend a hand.", "dim");
+      print("OSHINO> Sorry, kid—people can only save themselves.", "dim");
       found("oshino");
     },
     kaiki() {
@@ -2613,9 +2605,9 @@
       found("kaiki");
     },
     ougi() {
-      print("OUGI> Oh, I don't know anything at all. *You're* the one who knows, aren't you?");
+      print("OUGI> Oh, I don't know anything at all. You're the one who knows, aren't you?");
       const typed = cmdHistory.slice(0, -1).slice(-3);
-      print(typed.length ? `(After all, you're the one who typed: ${typed.join(", ")}.)` : "(Haven't typed a single thing yet? Now *that's* suspicious.)", "dim");
+      print(typed.length ? `(After all, you're the one who typed: ${typed.join(", ")}.)` : "(Haven't typed a single thing yet? Now that's suspicious.)", "dim");
       found("ougi");
     },
     yokoku() {
@@ -2634,10 +2626,9 @@
     vampire() {
       if (theme() === "paper") {
         print("Way too bright in here. She stays tucked inside your shadow, glaring.");
-        print("(Switch to Nocturne if you want an audience.)", "dim");
       } else {
         print("Kiss-Shot Acerola-Orion Heart-Under-Blade.");
-        print("(Iron-blooded, hot-blooded, cold-blooded—currently working exclusively for donuts.)", "dim");
+        print("(Iron-blooded, hot-blooded, cold-blooded—currently in the shadow of a man that shares her scars, a tale for no one but them.)", "dim");
       }
       found("vampire");
     },
@@ -2690,7 +2681,7 @@
           ].join("\n"),
           "art"
         );
-        print("(Ring it up. She's definitely pocketing the change.)", "dim");
+        print("(Who would've thought, it's that cheap after all~)", "dim");
       }
       found("love");
     },
@@ -2806,7 +2797,7 @@
     },
     pancakes() {
       print("AKECHI> Oh, I thought I heard something about delicious pancakes... Ah.");
-      print("(Wait a second—how could he have heard that?)", "dim");
+      print("(Wait a second...)", "dim");
       found("pancakes");
     },
     jose() {
@@ -2907,25 +2898,25 @@
     mydei() {
       mydeiDeaths += 1;
       print("Mydei hits the floor. A heartbeat later, he's back on his feet.");
-      print(`(That's ${mydeiDeaths} this visit. There's no word for "stay down" in the Kremnoan tongue.)`, "dim");
+      print(`(That's ${mydeiDeaths} this visit. There's no word for "stay down" in the Kremnoan language.)`, "dim");
       found("mydei");
     },
     anaxa(arg, full) {
-      print(full ? "ANAXAGORAS> Adequate. Now go question something everyone else takes on faith." : "ANAXAGORAS> It is *Anaxagoras*. Do not lazily clip my name.");
+      print(full ? "ANAXAGORAS> Adequate. Now come and help me with my Dromases research." : "ANAXAGORAS> It is Anaxagoras. Do not lazily clip my name.");
       found("anaxa");
     },
     cycle() {
       const extra = (Number(store.get("vvkami-cycle")) || 0) + 1;
       store.set("vvkami-cycle", String(extra));
       print(`Eternal Recurrence #${(33550336 + extra).toLocaleString("en-US")}.`);
-      print("(He shouldered 33,550,336 of them before you got here. All you have to carry is this one.)", "dim");
+      print("(He shouldered 33,550,336 of them before you got here. Now it's your turn to be a hero.)", "dim");
       found("cycle");
     },
     tribbie() {
       print("TRIBBIE> Found you!");
-      print("TRIANNE> Hey, *I* found you first!");
+      print("TRIANNE> Hey, I found you first!");
       print("TRINNON> ...We stepped through the Century Gate at the exact same second.");
-      print("(Three voices, one heartbeat, zero personal space.)", "dim");
+      print("(Once a few thousand voices, only three remain. See you tomorrow!)", "dim");
       found("tribbie");
     },
     thread() {
@@ -3021,12 +3012,6 @@
       }
       found("glasses");
     },
-    sos() {
-      print("SOS signal broadcast!");
-      print(`${foundEggs.size} teammates cheer you on—a little HP and SP trickles back.`);
-      print("(Different SOS from the Brigade Chief's, but this terminal answers both.)", "dim");
-      found("sos");
-    },
     junes() {
       print("♪Every day's great at your Junes! ♪");
       print("(Good luck getting that jingle out of your head now.)", "dim");
@@ -3049,16 +3034,9 @@
       print("TEDDIE> Whoa there, Sensei—aren't you being un-bear-ably nosy today?!");
       found("teddie");
     },
-    shadow() {
-      const last = cmdHistory.slice(0, -1).pop();
-      print("No—you're not me!");
-      print("SHADOW> Hehehe... I am a Shadow, the true self!", "err");
-      if (last) print(`SHADOW> ${[...last].reverse().join("")}`, "err");
-      found("shadow");
-    },
     cabbage() {
       print("ADACHI> Huh? Oh, just grabbing some cabbage on sale. Exciting life, right?");
-      print("(Honestly, somebody ought to keep an eye on that guy.)", "dim");
+      print("(B's and W's...Am I right?)", "dim");
       found("cabbage");
     },
     marie() {
@@ -3085,7 +3063,7 @@
     khaslana(arg, ode) {
       if (ode) print("CYRENE> ♪ An ode, then—for the one who carries the whole world.", "pink");
       print("He Who Bears the World Must Burn.", "gold");
-      print("(Khaslana. Twelve Coreflames, one scarred pair of shoulders, and no turning back.)", "dim");
+      print("(Nanook, can you feel it? The scorching hatred of 33,550,336 cycles.)", "dim");
       found("khaslana");
       shaftFlash("黎", "明");
       sky.shower();
@@ -3102,7 +3080,7 @@
     },
     ely() {
       print("E... ly...?", "pink");
-      print("(The syllables dissolve like pink petals—an echo from a completely different story.)", "dim");
+      print("(The syllables dissolve like pink petals faling into a flame, they belong to a different story...)", "dim");
       found("ely");
     },
     written() {
@@ -3122,21 +3100,21 @@
       found("ripples");
     },
     demiurge() {
-      print("Demiurge—the thirteenth Titan, unnamed, unwritten.");
-      print("(Born from a girl's stories, recurrence after recurrence. Go ask Mem if you don't believe it.)", "dim");
+      print("Demiurge—the thirteenth Titan.");
+      print("(.-.. --- ...- .)", "dim");
       found("demiurge");
     },
     codes(arg, which) {
       codesSeen.add(which);
       if (which === "neikos") {
         print("NeiKos496", "err");
-        print("(Strife. 33,550,336 iterations deep, and it still refuses to break.)", "dim");
+        print("(Deliverance. 33,550,336 iterations deep, and it still refuses to break.)", "dim");
       } else {
         print("PhiLia093", "pink");
         print("(Love. The one anomaly no simulation ever managed to prune.)", "dim");
       }
       if (codesSeen.size === 2) found("codes");
-      else print("(Half a pair. There's a second designation.)", "dim");
+      else print("(Half a pair. There's someone else right? Be it destruction or love.)", "dim");
     },
     aglaea() {
       const n = cmdHistory.length;
@@ -3170,7 +3148,7 @@
         addCoins(2);
         print("CIPHER> Huh? Me? Relax, boss—check your pocket again!");
         print(`It's right back where it was, plus a little extra for the show: ${coins()} Pixcoin.`, "gold");
-        print("(She only does it for the thrill of the chase. Don't expect interest twice.)", "dim");
+        print("(Don't expect interest twice.)", "dim");
       }
       found("cipher");
     },
@@ -3208,8 +3186,8 @@
       print("♪ Twin blades draw across one another like bow and string—an ocean elegy swells through the terminal.", "blue");
       print(foundEggs.has("cerydra")
         ? "HYSILENS> Knight Commander Hysilens, reporting. Her Majesty's terminal stands unbreached."
-        : "HYSILENS> Knight Commander Hysilens. Have you seen my Imperator? Call `cerydra` if she passed this way.");
-      print("(Salt air and faint violin resonance linger long after the last chord fades.)", "dim");
+        : "HYSILENS> Knight Commander Hysilens. Have you seen the Imperator? Call `cerydra` if she passed this way.");
+      print("(Salt air and faint violin resonance linger long after the last chord fades, the sweet fragance of the sea reaches you...)", "dim");
       found("hysilens");
     },
     evernight() {
@@ -3226,7 +3204,7 @@
     danheng() {
       print("Dan Heng plants the butt of his spear once. The tremor under the terminal dies instantly.");
       print("DAN HENG> I maintain the Express Data Bank. Honestly, your archive is cleaner than most.");
-      print(`DAN HENG> ...Yes, that was a compliment. Logged: ${projects.length} records, ${foundEggs.size} secrets.`);
+      print(`DAN HENG> ...Have you seen March?. Logged: ${projects.length} records, ${foundEggs.size} secrets.`);
       print("(Steady as stone—some things refuse to crumble, no matter how the world shakes.)", "dim");
       found("danheng");
     },
@@ -3267,12 +3245,12 @@
       found("pizza");
     },
     orange() {
-      print("JEREMIAH> *Orange*?! Hmph—then let \"Orange\" stand as the name of my undying loyalty!", "err");
+      print("JEREMIAH> Orange?! Hmph—then let \"Orange\" stand as the name of my undying loyalty!", "err");
       found("orange");
     },
     live() {
       liveOrder = true;
-      print("LELOUCH> *Live!*", "red");
+      print("LELOUCH> Live!", "red");
       print("(Go ahead—try typing `exit` now.)", "dim");
     },
     chess() {
@@ -3338,7 +3316,7 @@
         el.style.transition = "filter 1.2s ease";
         el.style.filter = "hue-rotate(-32deg) saturate(1.4) brightness(1.06)";
       });
-      print("You sink back into the Dreampool. The room blurs, and the colours come back slightly sweeter than real life.");
+      print("You sink back into the Dreampool. The room blurs, and the colours come back slightly sweeter than real life. Welcome the Golden Hour, lucky guest.");
       print("(Sweet dreams. Type `wake` whenever you're ready to leave.)", "dim");
       found("dream");
     },
@@ -3364,18 +3342,18 @@
     },
     clockie() {
       print("CLOCKIE> Tick-tock! Wanna know what time it is? It's fun o'clock!");
-      print((pick(["(He cranks your Emoticon Dial straight to Joy. Nobody asked him to.)", "(He cranks your Emoticon Dial straight to Anger. Nobody asked him to.)", "(He cranks your Emoticon Dial straight to Sorrow. Nobody asked him to.)", "(He cranks your Emoticon Dial straight to Calm. Nobody asked him to.)"])), "dim");
+      print((pick(["(He cranks your Emoticon Dial straight to Joy. You can laugh like a foul now!)", "(He cranks your Emoticon Dial straight to Anger. Why so serious?)", "(He cranks your Emoticon Dial straight to Sorrow. Such sadness, the Mourning Actors are calling, go pick it up.)", "(He cranks your Emoticon Dial straight to Calm. What a peaceful and uneventful day.)"])), "dim");
       found("clockie");
     },
     goldenhour() {
       const now = new Date();
       print(`Your clock reads ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}.`);
-      print("Here in the Golden Hour, it's 11:59 PM—and the midnight bell never rings.", "gold");
+      print("Here in the Golden Hour, it's 11:59 PM—and everyone keeps dreaming~", "gold");
       found("goldenhour");
     },
     button() {
       hasButton = true;
-      print("SPARKLE> Ta-da! Little souvenir for you~ Whatever you do, *definitely* don't press it, okay?");
+      print("SPARKLE> Ta-da! Little souvenir for you~ Whatever you do, definitely don't press it, okay?");
       print("(It's a big, shiny, unbearably red button.)", "dim");
     },
     press() {
@@ -3403,24 +3381,24 @@
     },
     boothill() {
       print("BOOTHILL> Well, fudge me sideways! What the fork is wrong with this muddle-fudging terminal?!");
-      print("(His Synesthesia Beacon is fighting for its life. He meant every single syllable.)", "dim");
+      print("(Gotta thank Elias Salas for this motherfudging dialect...)", "dim");
       found("boothill");
     },
     acheron() {
       print("ACHERON> ...Have we met before? Forgive me—things slip away so easily.");
-      print("(She gives a quiet nod of thanks, then walks off in the completely wrong direction.)", "dim");
+      print("(She gives a quiet nod of thanks, then walks off to an alley without exit...)", "dim");
       found("acheron");
       shaftFlash("虚", "無");
     },
     firefly() {
       print("A lone green firefly drifts onto your prompt and rests there a moment.");
-      print("(Far above the dreamscape, white-hot steel is already setting the sky ablaze.)", "dim");
+      print("(Far above the dreamscape, a little firefly is burning to ashes...)", "dim");
       found("firefly");
     },
     ratio() {
       print("DR. RATIO> Zero points. Utterly mediocre.", "err");
       print(["     __", "   <(o )___", "    ( ._> /", "     `---'"].join("\n"), "art");
-      print("(A piece of chalk nails your forehead before you can blink. Do not touch the rubber duck.)", "dim");
+      print("(A piece of chalk nails your forehead before you can blink. I wonder, where did this rubber duck come from?)", "dim");
       found("ratio");
     },
     soulglad() {
@@ -3438,7 +3416,7 @@
     origami() {
       print(["    __", "  <(· )__", "   (  ⌄ /", "    ‾‾‾"].join("\n"), "art");
       print("Tweet-tweet!");
-      print("(A very opinionated paper bird. Tug it one more time and it'll lecture you.)", "dim");
+      print("(A very opinionated paper bird. Tug a few more and it'll fill like farming Penacony all over again...)", "dim");
       found("origami");
     },
 
@@ -3475,7 +3453,7 @@
       const m = moonNow();
       const days = (14.765 - m.age + 29.530588853) % 29.530588853;
       print(m.phase === 4 ? "Full moon overhead—the Phantasmoon Games are open tonight!" : `Tonight's sky: ${MOON_NAMES[m.phase].toLowerCase()}. Next full moon in ${Math.max(1, Math.round(days))} days.`);
-      print("(Beats waiting fifteen years for the real tournament.)", "dim");
+      print("(Beats waiting fifteen years for the real show.)", "dim");
       found("phantasmoon");
     },
     instant() {
@@ -3493,7 +3471,7 @@
     },
     mourning() {
       print("A Mourning Actor weeps with theatrical perfection in the corner of the screen.");
-      print("(They swear this is the single funniest tragedy they've performed all week.)", "dim");
+      print("(The more they cried, the harder I laughed. -A masked fool with no name)", "dim");
       found("mourning");
     },
     duomension() {
@@ -3537,11 +3515,10 @@
     },
     akogare() {
       print(`UTENA> ${pick(projects).name} is just so cool... no matter how ancient the hardware is, it keeps shining so brightly...!`, "pink");
-      print("(Full fangirl mode. She definitely bought three acrylic stands—one to display, one to keep mint, one for emergencies.)", "dim");
       found("akogare");
     },
     whip() {
-      print(`*CRACK!* Magia Baiser taps ${pick(projects).name} with *Frusta Dominazione*.`);
+      print(`*CRACK!* Magia Baiser taps ${pick(projects).name} with Frusta Dominazione.`);
       print("Two gleaming eyes pop open on the repo; it snaps to attention, awaiting orders.");
       print("(Might want to slide your keyboard out of range before it sprouts legs too.)", "dim");
       found("whip");
@@ -3572,7 +3549,7 @@
       found("tresmagia");
     },
     leopard() {
-      print("LEOPARDE> うてなちゃん好き好き～！ Look, look! I brought the *really* big bazooka this time!");
+      print("LEOPARDE> うてなちゃん好き好き～！ Look, look! I brought the really big bazooka this time!");
       print("KA-BOOM!!", "err");
       print("(Smoke clears. Kiwi is beaming proudly amidst the rubble.)", "dim");
       found("leopard");
@@ -3585,15 +3562,14 @@
     },
     locomusica() {
       print("LOCO MUSICA> HEY EVERYBODY!! LISTEN TO MY SONG!!", "pink");
-      print("(The windows shatter instantly. Technically an idol, functionally a siege weapon.)", "dim");
+      print("(The windows shatter instantly. She can't function with her clothes on.)", "dim");
       found("locomusica");
     },
     enormita() {
-      // Enormita counts strength in stars: its old Lord wore four, her squad three each.
       const stars = rankOf(foundEggs.size / EGGS.length, [0, 0.05, 0.25, 0.5, 0.9]);
       print(`ENORMITA PERSONNEL DOSSIER · ${["No-Star", "One-Star", "Two-Star", "Three-Star", "Four-Star"][stars]}`);
       print(`  ${"✦".repeat(stars)}${"✧".repeat(4 - stars)}  ${foundEggs.size} glorious misdeeds logged`, "gold");
-      print(stars === 4 ? "Four whole stars—equal to the old Lord. The throne's yours; just try not to fangirl from it." : "Enormita promotes on results. Crack more secrets to earn your next star.", "dim");
+      print(stars === 4 ? "Four whole stars, Impressive." : "Enormita promotes on results. Crack more secrets to earn your next star.", "dim");
       found("enormita");
     },
     merch() {
@@ -3611,11 +3587,15 @@
     },
     verita() {
       print("La Verita — the heart's unfiltered form:");
-      print("  Magia Baiser    Veil of the Night Spider   夜蜘蛛の帳");
-      print("  Magia Azure     Maiden of Hoarfrost        薄氷巫女", "blue");
-      print("  Magia Sulfur    Blizengel                  電撃天使", "gold");
+      print("  Leopard         Strong As Fuck State       レオパルトクソつよステイト");
+      print("  Magia Baiser    Night Spider's Web         夜蜘蛛の帳");
+      print("  Lord Enorme     Imitatio                   イミタチオ");
+      print("  Magia Azure     The Verglas Maiden         薄氷巫女", "blue");
+      print("  Magia Sulfur    Bliz Engel                 電撃天使", "gold");
       print("  Magia Magenta   Aerial Grace               エリアルグレイス", "pink");
-      print("(Let's not bring up Magenta's rough first draft—Fallen Medic never happened.)", "dim");
+      print("  Magia Magenta   Fallen Medic               フォールンメディック", "red");
+      print("  Magia Cream    Poison Sucré                ポアゾンシュクレ");
+      print("  Magia Rose     Esmerelda                   エスメラルダ");
       found("verita");
     },
     giveup() {
@@ -3624,20 +3604,20 @@
       found("giveup");
     },
     majiyabe() {
-      print("Magia Baiser... say it fast: *Maji Yabeeze!* (まじやべーぜ)");
-      print("(\"Seriously bad news.\" Honestly? False advertising it is not.)", "dim");
+      print("Magia Baiser... say it fast: maji yabē ze! (マジヤベーゼ)");
+      print("(\"So fucking messed up\" Describes her perfectly)", "dim");
       found("majiyabe");
     },
     lord() {
-      print("Lord Enorme—four glittering stars, a big empty throne, and sludge monsters on a leash.");
-      print("(Until a two-star fangirl with a riding crop counted to four and claimed the seat.)", "dim");
+      print("Lord Enorme—four glittering stars, a big empty throne, and a suspiciously new magical girl that doesn't like being touched in the ass...");
+      print("(She was the leader of Enormita, until a \"two-star\" fangirl made her stars fall.)", "dim");
       found("lord");
     },
     starfall() {
       print("BAISER> ひとつ、ふたつ、みっつ、よっつ。");
-      print("BAISER> 決めた。あの星は堕とす。", "gold");
+      print("BAISER> 決めた、あの星は堕とす。」", "gold");
       print("(“One, two, three, four. I've decided. I'll make those stars... Fall~”)", "dim");
-      print("(Right at the top of this page—and the exact line TruEKami chose to live by.)", "dim");
+      print("(Right at the top of this page—and the exact line TruEKami chose to remember.)", "dim");
       found("starfall");
       sky.shower();
     },
@@ -3668,7 +3648,7 @@
     },
     gunpla() {
       print("Kiwi broke one of Korisu's prized dolls—and showed up the next day clutching an unbuilt Gunpla kit as a peace offering.");
-      print("(Apology accepted. It stands proudly on the dollhouse shelf now, decals and all.)", "dim");
+      print("(She accepte the apology, though Kiwi had to play with her for hours after that...)", "dim");
       found("gunpla");
     },
     roboko() {
@@ -3729,18 +3709,16 @@
       store.set("vvkami-walks", String(n));
       print(`Daily Explosion walk #${n}.`);
       print("Same hillside, same lone spell, same two idiots trekking back at sunset.");
-      print(n >= 5 ? "(Let's be real—it's a date. Don't tell either of them or they'll short-circuit.)" : "(Kazuma still swears he only tags along as the designated piggyback taxi.)", "dim");
+      print(n >= 5 ? "(Let's be real—it's a date but both of them are too afraid to say it~)" : "(Kazuma still swears he only tags along out of boredom)", "dim");
       found("walk");
     },
     confess() {
-      print("MEGUMIN> I like you, Kazuma.");
-      print("KAZUMA> ...H-huh?! Wait, time out! Say that again—I wasn't braced for it!");
-      print("(She walked straight up and said it without blinking. He's been flustered ever since.)", "dim");
+      print("MEGUMIN> I like you—the you who always complains about this and that, yet still ends up helping everyone; the you who is actually kind, even though you can't be honest about it. I even like this side of you right now, where you end up playing the fool when it really counts. You aren't very cool, and you can't pull it together at the crucial moment—I really like that part of you.");
+      print("KAZUMA> ...I think I like you too, Megumin!");
       found("confess");
     },
     morethanfriends() {
       print("More than friends. Less than lovers.");
-      print("(Their exact official label—kept strictly off Aqua's radar for as long as humanly possible.)", "dim");
       found("morethanfriends");
     },
     wagana() {
@@ -3768,7 +3746,7 @@
         setTimeout(() => { sosPrompt.textContent = basePrompt(); }, 4000);
         print("He swiped the `>` right off your prompt! (...Alright, fine, he's tossing it back.)");
       }
-      print("(Pure Luck stat carrying his entire adventuring career.)", "dim");
+      print("(You are lucky that you are not a girl, or he'd have stolen something else)", "dim");
       found("steal");
     },
     aqua() {
@@ -3791,13 +3769,13 @@
       } else {
         print("Darkness winds up with a mighty heroic roar and swings her greatsword at the prompt!");
         print("Complete whiff. The prompt wasn't even moving.");
-        print("(Unbreakable armor, 0% accuracy.)", "dim");
+        print("(Kazuma is laughing at her...And...She's? Enjoying it? What is wrong with this girl.)", "dim");
       }
       found("darkness");
     },
     toad() {
       print("A Giant Toad blinks lazily at the terminal... then locks eyes directly with Aqua.");
-      print("(Ah yes, the \"easy beginner quest.\" Good luck.)", "dim");
+      print("(Kazuma-saaan! Megumiiin! Darknes! Heeeelp! She cries out... Another long day in this wonderful world.)", "dim");
       found("toad");
     },
     cabbages() {
@@ -3807,7 +3785,7 @@
     },
     tractor() {
       print("It wasn't a speeding truck. It was a farm tractor crawling at walking pace—and it wasn't even going to hit her.");
-      print("(Cause of death: sheer shock. Aqua laughed so hard she fell off her throne.)", "dim");
+      print("(Cause of death: sheer shock. Hilarous...)", "dim");
       found("tractor");
     },
     blessing() {
@@ -3861,7 +3839,7 @@
         row.textContent = "…";
         row.className = "dim";
       }, 1700);
-      print("EMILIA> ...Wait. Who's Rem?");
+      print("EMILIA> ...Who's Rem?");
       print("(Gluttony already swallowed the name. Give it a second—the log will forget her too.)", "dim");
       found("rem");
     },
@@ -3949,7 +3927,7 @@
     },
     echidna() {
       print("ECHIDNA> Welcome to my tea party! Come, sit—I brewed a fresh cup just for you.");
-      print("(Whatever you do, ask what it's brewed from *before* you take a sip.)", "dim");
+      print("(You know what this tea is made out of right? I won't judge, I'd gulp it down the same~)", "dim");
       found("echidna");
     },
     subaru() {
@@ -3959,14 +3937,13 @@
     },
     otto() {
       print("OTTO> Wait, shh—I'm listening to the little bugs living inside this terminal...");
-      print("OTTO> ...Huh. Apparently they're complaining about *your* bugs.");
-      print("(Poor Otto. Even the insects won't cut him a break.)", "dim");
+      print("OTTO> ...Huh. Apparently they're complaining about your bugs.");
       found("otto");
     },
     checkpoint() {
       const m = Math.floor((Date.now() - pageOpened) / 60000);
       print((m === 1 ? `Save point locked: ${m} minute ago, the exact second this page loaded.` : `Save point locked: ${m} minutes ago, the exact second this page loaded.`));
-      print("(You don't get to pick where the checkpoint drops. You never did.)", "dim");
+      print("(A shame that you can't pick the checkpoint yourself...)", "dim");
       found("checkpoint");
     },
 
@@ -3984,7 +3961,7 @@
       print(TWILIGHTS[n - 1]);
       print(
         n < 10
-          ? "(The clock in the parlor strikes again. Type `epitaph` for the next twilight.)"
+          ? "(The clock in the parlor strikes again.)"
           : "(Behold the sweetfish river running through my beloved hometown... the rest is yours to solve.)",
         "dim"
       );
@@ -4054,7 +4031,7 @@
     knox() {
       const [n, rule] = pick(KNOX);
       print(`DLANOR> Knox's ${n}. ${rule}`, "red");
-      print("(Nine ironclad commandments of fair-play mystery—and we do not speak of the fifth.)", "dim");
+      print("(Nine ironclad commandments of fair-play mystery.)", "dim");
       found("knox");
     },
     dlanor() {
@@ -4144,7 +4121,7 @@
     },
     mackerel() {
       print("KUMASAWA> Ohohoho! My poor back is acting up again—must be all that mackerel!");
-      print("(Mackerel causes it, mackerel cures it, mackerel explains it. Don't even try arguing with her.)", "dim");
+      print("(Mackerel causes it, mackerel cures it, mackerel explains it. In Mackerel we believe!)", "dim");
       found("mackerel");
     },
     furniture() {
@@ -4283,7 +4260,7 @@
     },
     azuki() {
       print("AZUKI> Hah?! What're you gawking at, nya?! Don't make me climb up there and smack you!");
-      print("(Shortest catgirl in the room, biggest attitude—and somehow the only one keeping the shop on schedule.)", "dim");
+      print("(Shortest catgirl in the room yet the one you can always count on.)", "dim");
       found("azuki");
     },
     coconut() {
@@ -4313,7 +4290,7 @@
     },
     shigure() {
       print("SHIGURE> Oh, my heart! Everyone's working *so* adorably today—hold that pose~");
-      print(`*click-click-click!* ${cmdHistory.length * 12} candid shots snapped this visit. Zero of them are of Kashou.`);
+      print(`*click-click-click!* ${cmdHistory.length * 12} candid shots snapped this visit. Surprisingly not a single one of them are of Kashou...`);
       print("(Somewhere, another photo album just ran out of pages.)", "dim");
       found("shigure");
     },
@@ -4330,8 +4307,8 @@
       found("cacao");
     },
     kashou() {
-      print("KASHOU> Welcome to La Soleil! Sorry about the racket—everyone, *please* stop tackling the customers!");
-      print("(Flour on his apron, bags under his eyes, wouldn't trade this chaotic bakery for the world.)", "dim");
+      print("KASHOU> Welcome to La Soleil!");
+      print("(Flour on his apron, bags under his eyes, all with a gentle smile that could melt a catgirl's heart.)", "dim");
       found("kashou");
     },
     nya(arg) {
@@ -4350,7 +4327,7 @@
     laser() {
       print("A tiny red dot darts across the terminal wall.");
       print("Six pairs of pupils dilate simultaneously. Productivity drops to absolute zero.");
-      print("(Vanilla claims she's far too dignified for laser pointers—her twitching tail says otherwise.)", "dim");
+      print("(Vanilla claims she's far too dignified for laser pointers... Although her tail is saying something else.)", "dim");
       found("laser");
     },
     yarn() {
@@ -4373,7 +4350,7 @@
     tomodachi() {
       print("友達ゲーム", "gold");
       print("MANABU> Welcome, welcome to the Tomodachi Game! Five best friends, one massive debt, and a few super-fun rules!");
-      print("MANABU> Winning is easy—all you need is trust! So tell me: what's worth more, your friends or the cash?");
+      print("MANABU> Don't doubt your friends. That is the only way for you all to happily clear this game... the Tomodachi Game!");
       print("(Feeling brave? Try `owe`, `kokkuri`, or `five`.)", "dim");
       found("tomodachi");
     },
@@ -4460,7 +4437,6 @@
     five() {
       print("Group status check:");
       FIVE.forEach((n) => print(`  ${n.padEnd(8)}${pick(["trusts you", "trusts you", "doubts you", "is smiling", "will not look at you"])}`, "art"));
-      print("(Suspicion shifts every time you look. Working exactly as designed.)", "dim");
       found("five");
     },
     shibe() {
@@ -4515,7 +4491,6 @@
     daikon() {
       print("HANAKO> Y'know, Yashiro, your ankles really *do* look like fresh daikon radishes~");
       print("NENE> THEY DO NOT!! TAKE THAT BACK!!", "err");
-      print("(Never bring up the daikon. He *always* brings up the daikon.)", "dim");
       found("daikon");
     },
     sevenwonders() {
@@ -4597,7 +4572,6 @@
     hyakkano() {
       print("君のことが大大大大大好きな100人の彼女", "gold");
       print("The 100 Girlfriends Who Really, Really, Really, Really, Really Love You!");
-      print("(Count 'em—all five \"really\"s accounted for. Try `zing`!)", "dim");
       found("hyakkano");
     },
     zing() {
@@ -4712,7 +4686,7 @@
     },
     naddy() {
       print("NADDY> Howdy, y'all! Just call me Naddy, OK?! That's the true Murican way, ya hear!!", "gold");
-      print("(FREEDOM!! Don't mention she's never actually set foot outside Japan.)", "dim");
+      print("(WHAT THE FUCK IS A KILOMETER?! RAHHH)", "dim");
       found("naddy");
     },
 
@@ -4802,7 +4776,7 @@
     madoka() {
       print("魔法少女まどか☆マギカ", "pink");
       print("MADOKA> If anyone tells you it's a mistake to hope... I'll tell them they're wrong, every single time!");
-      print("(No wonder this page keeps tilting its head—same Shaft DNA. Dare to type `kyubey`?)", "dim");
+      print("Being Meguca is suffering...", "err");
       found("madoka");
     },
     walpurgis() {
@@ -4944,14 +4918,6 @@
     coffee(r) {
       const s = spot(r[0]);
       rise("fx-white", ["~", "∽", "˜"], 6, { from: { x: s.left + 60, y: s.top }, spread: 50, lift: 46, wait: 900 });
-    },
-    stellaron(r) {
-      const s = spot();
-      glitch(700);
-      ring("fx-gold", s.w / 2, s.h / 2, { size: 460, duration: 900, inward: true });
-      kanji("星", "fx-gold", { peak: 0.14, duration: 1400, delay: 500 });
-      later(900, () => burst("fx-gold", ["✦", "·", "✧"], 16, s.w / 2, s.h / 2, { reach: 260, duration: 1100 }));
-      stagger(r.slice(1), 650, 120);
     },
     hack(r) {
       scramble(r[0], 600);
@@ -5350,10 +5316,6 @@
       stagger(r, 500, 150);
     },
     glasses: () => sosLog.animate([{ filter: "blur(5px)", opacity: 0.4 }, { filter: "blur(0)", opacity: 1 }], { duration: 1300, easing: "ease-out" }),
-    sos() {
-      const s = spot();
-      [0, 260, 520].forEach((delay) => ring("fx-green", s.x, s.y, { size: 220, duration: 1100, delay }));
-    },
     junes(r) {
       const s = spot(r[0]);
       rise("fx-pink", NOTES, 6, { from: { x: s.left + 80, y: s.top }, spread: 70, lift: 50, wait: 1200 });
@@ -5366,11 +5328,6 @@
       const s = spot(r[0]);
       hop(r[0], 7);
       burst("fx-gold", ["★", "☆", "·"], 8, s.left + 50, s.y, { reach: 80, duration: 700 });
-    },
-    shadow() {
-      glitch(500);
-      tint("brightness(0.45)", 1400);
-      kanji("影", "fx-gold", { peak: 0.14, duration: 1400 });
     },
     marie: (r) => typeOut(r[0], 1500),
     weather(r) {
@@ -7023,43 +6980,44 @@
   };
   /* The general has an opinion on everything her own series left in this terminal. */
   const BAISER_SAYS = {
-    akogare: "BAISER> *Ahem.* An Enormita general does not \"gush.\" ...Though I'll admit, the craftsmanship is exquisite.",
-    whip: "BAISER> Handing me my own crop? My, how obedient. Step back and watch.",
-    venalita: "BAISER> You again, Venalita? I told you no—and somehow I'm still running the whole show.",
+    akogare: "BAISER> I've become as famous as to even have projects with my name? Hehe ♡",
+    whip: "BAISER> Handing me my own crop? Oh my, how obedient ♡",
+    venalita: "BAISER> Venalita... What are you planning?",
     tresmagia: (arg, who) =>
       who === "magenta" ? "BAISER> Oh, keep that dazzling smile up, Magenta... I want to see how long it survives today~"
-        : who === "azure" ? "BAISER> Always so composed, Azure. Let's see what it takes to crack that frost."
-        : who === "sulfur" ? "BAISER> Fufu, terrifying as ever, Sulfur! You're at your very best when you're furious."
-        : "BAISER> Look at that entrance—Magenta nailed the landing two degrees sharper than last week! ...*Ahem!* Tremble before Enormita, Tres Magia!",
-    leopard: "BAISER> Leoparde. *Indoors.* How many times have we gone over this?",
+        : who === "azure" ? "BAISER> Always so composed and elegant, Azure. Hah ♡"
+        : who === "sulfur" ? "BAISER> Fufu, terrifying as ever, Sulfur! You're at your very best when you're angry ♡"
+        : "BAISER> Look at that entrance—Magenta nailed the landing two degrees sharper than last week! ...*Ahem!* Tremble before Enormita, this will finally be the day we defeat you, Tres Magia!",
+    leopard: "BAISER> Leoparde keeps blowing up things inside... Maybe I should ask Venalita to make another Hotel...",
     alice: "BAISER> Good girl, Alice. Just remember to let our guest out of the dollhouse before bedtime.",
-    locomusica: "BAISER> Loco—volume. ...Lower. *Much* lower.",
-    enormita: "BAISER> I'm the one signing promotions now. Keep impressing me and I'll pull up a chair for you.",
+    locomusica: "BAISER>Someone call Leber please... I can't hear anymore!",
+    enormita: "BAISER> I'm the one signing promotions now. Bring me more Magical Girl info and I'll give you a raise ♡",
     merch: "BAISER> Whose shelf? Never heard of her. ...And keep your fingerprints off those limited-edition acrylic stands.",
-    verita: "BAISER> I've admired every single one of those up close. Pure perfection—highly recommend.",
-    giveup: "(Telling her to surrender to her face? You just made her entire week.)",
-    majiyabe: "BAISER> ...Hold on. Who started calling me that?! Give me names.",
-    lord: "BAISER> She boasted four stars. All I had to do was count to four.",
+    verita: "BAISER> More and more Magical girls showing me their true self, ah ♡, is this heaven? ",
+    majiyabe: "BAISER> ...EH?!",
+    lord: "BAISER> Lord Enorme... Imitatio...Truly, what a lovely development~",
     gigant: "BAISER> Sister! The ceiling—watch the ceiling!",
-    leberblume: "BAISER> Nice try, Leberblume—I always know which shadow you're hiding in.",
-    voixforte: "BAISER> ...Well, nobody ever said raw firepower had to stay on pitch.",
-    deadlybomber: "BAISER> LEOPARDE! ...That's it. Grounded. Again.",
-    gunpla: "BAISER> I supervised the apology. Whatever happened with the plastic cement was strictly between those two.",
-    roboko: "BAISER> I tapped *one* toy with my crop and now she files formal security reports.",
+    leberblume: "BAISER> Leberblume, I've been searching for you...please stop Loco before she kills us all !",
+    voixforte: "BAISER> ...Well, nobody ever said raw firepower had to stay on pitch...",
+    deadlybomber: "BAISER> LEOPARDE! No hotel for you~",
+    roboko: "BAISER> Sometimes I wonder if my powers are too scary?",
     vatz: "BAISER> Oh, please do send them right over! I'll wait right here~",
     otaku: "BAISER> Pure slander! ...What do you mean there's an identical tag on my bag? Total coincidence!",
     mahoako: "BAISER> A show about admiring magical girls? Hmph—sounds utterly frivolous. (...Wait, Season 2 when?)",
-    baiser: "BAISER> Three whole renderers bearing my name? Magnificent—just like me, they refuse to drop a single frame!",
-    explosion: "BAISER> That staff, that unyielding single-minded devotion...! *Gasp*—no, wrong genre, pull yourself together, Baiser!",
+    baiser: "BAISER> This TruEKami guy seems like he really enjoyes my name...Wait, he? ",
+    explosion: "BAISER> That staff, that unyielding single-minded devotion...! *Gasp*—no, wrong genre, pull yourself together, Utena!",
     mami: "BAISER> Ribbons, golden muskets, impeccable veteran grace... *sigh*—a magical girl from another league entirely. I'm taking notes.",
-    madoka: "BAISER> Pure pink, unstoppable hope... *gulp*. I'd lose to her in five seconds flat—and thank her for the privilege.",
+    madoka: "BAISER> Pure pink, unstoppable hope... *gulp*. She's so...CUTE!",
+    giveup: "BAISER> Is it wrong if I want to see them hurt more? It's intoxicating ♡",
+    starfall: "BAISER> Another fan of Magical Girls? HeHe~ They truly are the best, right?",
+    sayaka: "Baiser>...",
   };
   /* The Velvet Room and a Fool's mask colour a few answers too. */
   const VELVET_SAYS = {
     evoker: "IGOR> Quite the direct approach. Here, we have always preferred a gentler turn of the cards.",
     contract: "IGOR> Ah, you kept your copy. Rest assured, I have mine right here.",
     inmate: "JUSTINE> The Inmate is already standing inside the Velvet Room, Caroline. Put the baton down.",
-    marie: "MARGARET> Oh, she drops those everywhere. I've been archiving every last one—do keep it between us.",
+    marie: "MARGARET> Oh, she drops those everywhere. I've been keeping every last one—do keep it between us.",
     sleep: "(Can't go to sleep in here—falling asleep is how you ended up in the cell.)",
     arcana: "IGOR> Heh heh... The Arcana never lie, though I confess they rarely take such an interest in source code.",
   };
@@ -7134,7 +7092,6 @@
     trashcan: SECRETS.trashcan, trash: SECRETS.trashcan, bin: SECRETS.trashcan,
     kuru: SECRETS.kuru, kurukuru: SECRETS.kuru, herta: SECRETS.kuru,
     coffee: SECRETS.coffee, himeko: SECRETS.coffee,
-    stellaron: SECRETS.stellaron,
     aha: SECRETS.aha,
     hack: SECRETS.hack, silverwolf: SECRETS.hack,
     listen: SECRETS.listen, kafka: SECRETS.listen,
@@ -7262,7 +7219,7 @@
     darkness: (arg) => SECRETS.darkness(arg, false), lalatina: (arg) => SECRETS.darkness(arg, true),
     toad: SECRETS.toad, toads: SECRETS.toad, frog: SECRETS.toad,
     cabbages: SECRETS.cabbages, harvest: SECRETS.cabbages, lettuce: SECRETS.cabbages,
-    tractor: SECRETS.tractor, truck: SECRETS.tractor,
+    tractor: SECRETS.tractor, truck: SECRETS.tractor, "truck-kun": SECRETS.tractor,
     blessing: SECRETS.blessing, konosuba: SECRETS.blessing, shukufuku: SECRETS.blessing,
     vanir: SECRETS.vanir, moi: SECRETS.vanir,
     yunyun: SECRETS.yunyun, rival: SECRETS.yunyun,
@@ -7366,7 +7323,7 @@
     clockkeepers: SECRETS.clockkeepers, keepers: SECRETS.clockkeepers, kako: SECRETS.clockkeepers,
     stairs: SECRETS.stairs, misaki: SECRETS.stairs,
     hakujoudai: SECRETS.hakujoudai, orbs: SECRETS.hakujoudai,
-    hyakkano: SECRETS.hyakkano, "100": SECRETS.hyakkano, "100kano": SECRETS.hyakkano, girlfriends: SECRETS.hyakkano,
+    "君のことが大大大大大好きな100人の彼女": SECRETS.hyakkano,
     zing: SECRETS.zing, soulmate: SECRETS.zing, soulmates: SECRETS.zing,
     rentaro: SECRETS.rentaro, rentarou: SECRETS.rentaro,
     godoflove: SECRETS.godoflove, god: SECRETS.godoflove, clerical: SECRETS.godoflove,
@@ -7416,12 +7373,10 @@
     fuuka: SECRETS.fuuka, cook: SECRETS.fuuka,
     tv: SECRETS.tv, channel: SECRETS.tv, midnight: SECRETS.tv,
     glasses: SECRETS.glasses,
-    sos: SECRETS.sos,
     junes: SECRETS.junes, nanako: SECRETS.junes,
     steak: SECRETS.steak, chie: SECRETS.steak,
     mysteryfood: SECRETS.mysteryfood, mystery: SECRETS.mysteryfood, mysteryfoodx: SECRETS.mysteryfood,
     teddie: SECRETS.teddie, bear: SECRETS.teddie, kuma: SECRETS.teddie,
-    shadow: SECRETS.shadow, notme: SECRETS.shadow,
     cabbage: SECRETS.cabbage, adachi: SECRETS.cabbage,
     marie: SECRETS.marie, poem: SECRETS.marie,
     weather: SECRETS.weather, forecast: SECRETS.weather, fog: SECRETS.weather,
