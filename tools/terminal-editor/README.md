@@ -21,7 +21,7 @@ The editor opens in your browser at `http://127.0.0.1:8791/tools/terminal-editor
 - **Effect:** a list of steps from the effect library, or **Code**.
 - **▶ Run** types it into the preview, unsaved edits included.
 - **Save** (Ctrl+S) writes `app.js`. It won't save while a problem is listed.
-- Commit and push `app.js` to put it on the site.
+- **Publish** commits the saved `app.js` and pushes it. The site updates a minute or two later. Other files you changed are left alone.
 
 If you close the tab with unsaved edits, the editor offers them back next time.
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /* Terminal editor for the hub site: node tools/terminal-editor/server.mjs [--no-open]
    Serves the editor on http://127.0.0.1:8791 and its preview of the site on http://localhost:8791, opens the editor
-   in the default browser, and writes app.js when the editor saves. It stops by itself a little while after the editor's tab is closed. */
+   in the default browser, writes app.js when the editor saves, and commits and pushes it when the editor publishes.
+   It stops by itself a little while after the editor's tab is closed. */
 import http from "node:http";
+import { existsSync } from "node:fs";
 import { readFile, writeFile, rename, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -53,7 +55,128 @@ function siteFile(pathname) {
 }
 const typeOf = (file) => TYPES[path.extname(file).toLowerCase()] || "application/octet-stream";
 let draft = null; // shortcut: one preview for the whole server; two editor tabs would share it
-let saves = Promise.resolve();
+let saves = Promise.resolve(); // saves and publishes run one at a time
+
+/* git by its full path from PATH: a git.exe in the working folder must not run instead */
+const GIT = process.platform !== "win32" ? "git"
+  : (process.env.PATH || "").split(path.delimiter).filter((d) => path.isAbsolute(d)).map((d) => path.join(d, "git.exe")).find((f) => existsSync(f));
+/* git sees only the site's own repository (no GIT_DIR and the like from outside), shows no console window and never
+   waits on a password prompt nobody can see */
+const gitEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_/i.test(k)));
+gitEnv.GIT_TERMINAL_PROMPT = "0";
+function git(args) {
+  return new Promise((resolve) => {
+    if (!GIT) return resolve({ code: -1, out: "", err: "Git was not found on PATH." });
+    const p = spawn(GIT, args, { cwd: site, windowsHide: true, env: gitEnv });
+    const out = [];
+    const err = [];
+    p.stdout.on("data", (c) => out.push(c));
+    p.stderr.on("data", (c) => err.push(c));
+    let ended = false;
+    // `why`, when given, stands in for git's own output: it is the whole story
+    function done(code, why = "") {
+      if (ended) return;
+      ended = true;
+      clearTimeout(timer);
+      resolve({ code, out: why ? "" : Buffer.concat(out).toString("utf8"), err: why || Buffer.concat(err).toString("utf8").trim() });
+    }
+    /* a push starts helpers that hold git's output open, so stop the whole tree and answer without waiting for them;
+       five minutes leaves time to sign in to GitHub if it asks */
+    const exited = () => p.exitCode !== null || p.signalCode !== null;
+    const timer = setTimeout(() => {
+      p.stdout.destroy();
+      p.stderr.destroy();
+      if (exited()) return done(p.exitCode ?? -1); // git is done; only a helper it left holds the pipes
+      // only a git still running is killed: an exited one's process id may belong to another program by now
+      if (process.platform === "win32") {
+        const kill = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "taskkill.exe");
+        spawn(kill, ["/T", "/F", "/PID", String(p.pid)], { windowsHide: true, stdio: "ignore" }).on("error", () => p.kill());
+      } else p.kill();
+      done(-1, "Git took too long and was stopped (a sign-in window may be waiting). Nothing was confirmed.");
+    }, 5 * 60 * 1000);
+    p.on("error", (e) => done(-1, e.message));
+    p.on("close", (code) => done(code ?? -1)); // null: stopped by a signal, which is no success
+    // git's result is its exit code: a helper left running may hold the pipes open, so stop waiting soon after exit
+    p.on("exit", (code) => setTimeout(() => {
+      p.stdout.destroy();
+      p.stderr.destroy();
+      done(code ?? -1);
+    }, 2000));
+  });
+}
+// git's own words without its hint: lines
+const gitError = (what, r) => `${what}: ${(r.err || r.out).split("\n").filter((l) => l.trim() && !/^hint:/.test(l)).slice(-3).join(" ") || `git stopped with code ${r.code}`}`;
+
+/* What Publish would send: is app.js changed from the last commit, which commits wait to be pushed, a note naming the
+   secrets that changed, whether app.js changed outside the terminal too, and anything that stops it going. */
+async function publishState() {
+  const top = await git(["rev-parse", "--show-toplevel"]);
+  if (top.code) throw new Error(gitError("The site folder is not a git repository", top));
+  const same = (a, b) => (process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b);
+  if (!same(path.resolve(top.out.trim()), site)) throw new Error(`The site folder is not a repository of its own (git found ${top.out.trim()}). Nothing was sent.`);
+  const branch = await git(["rev-parse", "--abbrev-ref", "HEAD"]);
+  if (branch.code) throw new Error(gitError("git could not read the branch", branch));
+  const head = await git(["rev-parse", "HEAD"]);
+  const status = await git(["status", "--porcelain", "--", "app.js"]);
+  if (status.code) throw new Error(gitError("git status failed", status));
+  const log = await git(["log", "--format=%h %s", "refs/remotes/origin/main..HEAD"]);
+  if (log.code) throw new Error("This folder does not know GitHub's main branch (origin/main). Run git fetch in the site folder, then try again.");
+  const text = await readFile(appJs, "utf8").catch(() => null);
+  const commits = log.out.split("\n").filter(Boolean);
+  const state = { branch: branch.out.trim(), head: head.out.trim(), version: text == null ? "" : sha(text), changed: status.out.trim() !== "", ahead: commits.length, commits: commits.slice(0, 12), summary: "Terminal: update", outside: false, problem: "" };
+  // the same check as Save: an app.js that is missing or does not read never goes live
+  if (text == null) return { ...state, problem: "app.js is missing from the site folder." };
+  let work;
+  try {
+    work = Model.parse(text, acorn);
+  } catch (e) {
+    return { ...state, problem: `app.js does not read: ${e.message}` };
+  }
+  if (!state.changed) return state;
+  const committed = await git(["show", "HEAD:app.js"]);
+  let base;
+  try {
+    base = Model.parse(committed.out, acorn);
+  } catch (e) {
+    return { ...state, outside: true }; // the last commit's app.js is missing or does not read: nothing to compare with
+  }
+  const sig = (e) => Model.sig({ ...e, line: 0 }); // an entry that only moved has not changed
+  const before = new Map(Model.draft(base).entries.map((e) => [e.id, sig(e)]));
+  const after = Model.draft(work);
+  const ids = after.entries.filter((e) => before.get(e.id) !== sig(e)).map((e) => e.id);
+  const now = new Set(after.entries.map((e) => e.id));
+  ids.push(...[...before.keys()].filter((id) => !now.has(id)));
+  if (ids.length) state.summary = `Terminal: ${ids.slice(0, 6).join(", ")}${ids.length > 6 ? ` and ${ids.length - 6} more` : ""}`;
+  // edited outside the editor: the two files differ once the tables the editor writes are blanked out (not COMMANDS,
+  // which it only reads)
+  const outsideTables = (m) => Object.entries(m.tables).filter(([k]) => k !== "COMMANDS").map(([, r]) => r).sort((a, b) => b.start - a.start).reduce((t, r) => t.slice(0, r.start) + "\u0000" + t.slice(r.end), m.src);
+  state.outside = outsideTables(base) !== outsideTables(work);
+  return state;
+}
+/* Commit app.js alone (other changes in the folder stay as they are), then push. */
+/* `seen` is the state the confirm dialog showed: anything changed since, and nothing goes. */
+async function publish(message, seen) {
+  const state = await publishState();
+  if (state.branch !== "main") return [409, `The site is published from main, and this folder is on ${state.branch}. Nothing was sent.`];
+  if (seen.head !== state.head || seen.version !== state.version) return [409, "app.js or the repository changed after you pressed Publish. Nothing was sent; press Publish again."];
+  if (state.problem) return [422, `${state.problem} Nothing was sent.`];
+  if (!state.changed && !state.ahead) return [200, JSON.stringify({ commit: null })];
+  if (state.changed) {
+    const c = await git(["commit", "-m", message, "--", "app.js"]);
+    if (c.code) return [500, gitError("The commit failed; nothing was sent", c)];
+  }
+  const commit = (await git(["rev-parse", "--short", "HEAD"])).out.trim();
+  // main to main and nothing else, whatever git's push settings say
+  const p = await git(["push", "--no-follow-tags", "origin", "HEAD:refs/heads/main"]);
+  if (p.code) {
+    // behind GitHub: pulling helps. Refused by GitHub (push protection, email privacy, a rule): its own words say why.
+    if (/! \[rejected\]|\((fetch first|non-fast-forward)\)/.test(p.err)) return [409, `Committed as ${commit}, but GitHub has newer commits. Run git pull --rebase in the site folder, then press Publish again.`];
+    const why = p.err.split("\n").filter((l) => /^(remote:|\s*! \[)/.test(l)).map((l) => l.replace(/^remote:/, "").trim()).filter(Boolean).join(" ");
+    if (why) return [502, `Committed as ${commit}, but GitHub refused it: ${why.length > 300 ? `${why.slice(0, 300)}…` : why} The commit is still on this computer; undo it (git reset --soft HEAD~1), fix app.js, then publish again.`];
+    return [502, `${gitError(`Committed as ${commit}, but the push failed`, p)} Press Publish again to retry.`];
+  }
+  return [200, JSON.stringify({ commit })];
+}
 
 /* the preview: the site's own files, with the editor's unsaved app.js and the preview's control script */
 async function servePreview(req, res, url) {
@@ -156,6 +279,31 @@ const server = http.createServer(async (req, res) => {
         saves = result.catch(() => {});
         const [code, body] = await result;
         return send(res, code, body, undefined, code === 200 ? { "X-Version": sha(text) } : {});
+      }
+      if (url.pathname === "/api/publish") {
+        if (req.method === "GET") {
+          const run = saves.then(publishState);
+          saves = run.catch(() => {});
+          const state = await run.catch((e) => ({ error: e.message }));
+          return state.error ? send(res, 500, state.error) : send(res, 200, JSON.stringify(state), TYPES[".json"]);
+        }
+        if (req.method === "POST") {
+          let message = "";
+          let seen;
+          try {
+            const body = JSON.parse(await readBody(req, 8192));
+            message = String(body.message || "");
+            seen = { head: String(body.head || ""), version: String(body.version || "") };
+          } catch (e) {
+            return send(res, 400, "Send the note as JSON.");
+          }
+          message = message.replace(/\s+/g, " ").trim().slice(0, 200);
+          if (!message) return send(res, 422, "Write a short note for the commit.");
+          const result = saves.then(() => publish(message, seen));
+          saves = result.catch(() => {});
+          const [code, body] = await result.catch((e) => [500, e.message]);
+          return send(res, code, body, code === 200 ? TYPES[".json"] : undefined);
+        }
       }
       if (req.method === "POST" && url.pathname === "/api/preview") {
         draft = await readBody(req);
