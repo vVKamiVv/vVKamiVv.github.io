@@ -496,6 +496,8 @@
     body.textContent = "";
     $("#dlg-confirm-title").textContent = `Delete ${e.id}?`;
     const ok = $("#dlg-confirm-ok");
+    ok.textContent = "Delete";
+    ok.className = "danger";
     const list = (items) => h("ul", {}, items.slice(0, 12).map((r) => h("li", {}, `line ${r.line}: `, h("code", {}, r.text))));
     if (refs.hard.length) {
       body.append(h("p", {}, "Other code in app.js calls or unlocks it, so deleting it would break the terminal or its tally. Change those lines first:"), list(refs.hard));
@@ -612,7 +614,7 @@
       $("#banner").hidden = true;
       // the file now is what was sent, so every change made since wins
       if (JSON.stringify(mine) !== JSON.stringify(sent)) putBack(saved, mine, "");
-      toast("Saved app.js. Commit and push it to publish.");
+      toast("Saved app.js. Press Publish to put it on the site.");
     } catch (err) {
       banner(`Not saved. ${err.message === "Failed to fetch" ? "The editor's server is not running. Start the editor again: your changes are kept." : err.message}`, true);
     } finally {
@@ -621,6 +623,62 @@
     }
   }
   $("#btn-save").addEventListener("click", save);
+
+  /* ---------- publish: commit the saved app.js and push it to the site ---------- */
+  async function publish() {
+    if (changes() || saving) return banner("Save first: Publish sends the saved app.js, not unsaved changes.", true);
+    let st;
+    try {
+      const res = await api("/api/publish");
+      if (!res.ok) throw new Error(await res.text());
+      st = await res.json();
+    } catch (err) {
+      return banner(`Could not check what to publish. ${err.message === "Failed to fetch" ? "The editor's server is not running." : err.message}`, true);
+    }
+    if (st.branch !== "main") return banner(`The site is published from main, and the site folder is on ${st.branch}. Switch back to main to publish.`, true);
+    if (st.problem) return banner(`Not published. ${st.problem}`, true);
+    if (st.version !== version) return banner("app.js changed on disk since the editor read it. Press Reload, then Publish.", true);
+    if (!st.changed && !st.ahead) return toast("Nothing to publish: the site already has this app.js.");
+    const body = $("#dlg-confirm-body");
+    body.textContent = "";
+    $("#dlg-confirm-title").textContent = "Publish to the site?";
+    const note = h("input", { value: st.summary, maxlength: "200", "aria-label": "Commit note" });
+    const n = st.ahead;
+    const commits = n && h("ul", {}, st.commits.map((c) => h("li", {}, h("code", {}, c))), n > st.commits.length ? h("li", {}, `and ${n - st.commits.length} more`) : null);
+    body.append(...[
+      h("p", {}, st.changed ? "This commits app.js and pushes it to GitHub." : `This pushes ${n} commit${n === 1 ? "" : "s"} not on GitHub yet:`),
+      !st.changed && commits,
+      st.changed && h("label", {}, "Commit note", note),
+      st.outside && h("p", { class: "hint" }, "app.js also has changes outside the terminal. They go too."),
+      st.changed && n && h("p", { class: "hint" }, `It also sends ${n} earlier commit${n === 1 ? "" : "s"} not on GitHub yet:`),
+      st.changed && commits,
+      h("p", {}, "The site updates a minute or two later."),
+    ].filter(Boolean));
+    const ok = $("#dlg-confirm-ok");
+    ok.textContent = "Publish";
+    ok.className = "primary";
+    ok.hidden = false;
+    ok.onclick = async () => {
+      if (st.changed && !note.value.trim()) return note.focus();
+      ok.disabled = true;
+      try {
+        const res = await api("/api/publish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: note.value, head: st.head, version: st.version }) });
+        const text = await res.text();
+        if (!res.ok) throw new Error(text || `The server answered ${res.status}.`);
+        const { commit } = JSON.parse(text);
+        $("#dlg-confirm").close();
+        toast(commit ? `Published ${commit}. The site updates in a minute or two.` : "Nothing to publish.");
+      } catch (err) {
+        $("#dlg-confirm").close();
+        banner(`Not published. ${err.message === "Failed to fetch" ? "The editor's server is not running." : err.message}`, true);
+      } finally {
+        ok.disabled = false;
+      }
+    };
+    $("#dlg-confirm").showModal();
+    if (st.changed) note.select();
+  }
+  $("#btn-publish").addEventListener("click", () => publish().catch(fail));
   $("#btn-reload").addEventListener("click", () => {
     if (changes() && !confirm("Read app.js from disk again and drop your unsaved changes?")) return;
     localStorage.removeItem(DRAFT_KEY);
