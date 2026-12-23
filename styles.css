@@ -39,9 +39,9 @@
   --hud-name: #e5c07b;
   --btn-bg: #e5c07b;
   --btn-text: #080a12;
-  --arc-1: #e5c07b;         /* Route 01 · VN & research: the gold motes */
+  --arc-1: #e5c07b;         /* Route 01 · Visual novels: the gold motes */
   --arc-2: #c9d1e6;         /* Route 02 · Recompilations: the white fixed stars */
-  --arc-3: #f2619a;         /* Route 03 · Baiser GPU: the magenta motes */
+  --arc-3: #f2619a;         /* Route 03 · Tools & libraries: the magenta motes */
   --plate-1: #e5c07b;
   --plate-2: #c9d1e6;
   --plate-3: #f2619a;
@@ -1504,8 +1504,8 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
   .record-card { padding: 1.75rem 1.9rem 1.5rem; }
   .record-card h3 { font-size: 1.9rem; }
   .dossier-panel { padding: 1.6rem 1.7rem; }
-  /* eight records sit four to a row, so no row is left half empty */
-  .compact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; }
+  /* nine records sit three to a row, so no row is left half empty */
+  .compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
   .grid-card { padding: 1.3rem 1.35rem; }
 
   /* Constellation: the stars may be wider, and the tiers stand further apart. */

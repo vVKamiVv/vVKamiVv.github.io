@@ -21,9 +21,9 @@ window.VVKAMI_PROFILE = {
  * archive tabs, dossier); `card` is the longer line on the chapter title card.
  */
 window.VVKAMI_ARCS = [
-  { path: "vn-research", no: "01", kanji: "壱", short: "VN & research", label: "Route 01 · VN & research", card: "Catbox & visual novel engineering" },
+  { path: "vn-research", no: "01", kanji: "壱", short: "Visual novels", label: "Route 01 · Visual novels", card: "Catbox & visual novel engineering" },
   { path: "recomp", no: "02", kanji: "弐", short: "Recompilations", label: "Route 02 · Recompilations", card: "Native static recompilations" },
-  { path: "baiser", no: "03", kanji: "参", short: "Baiser GPU", label: "Route 03 · Baiser GPU", card: "The Baiser GPU render stack" },
+  { path: "baiser", no: "03", kanji: "参", short: "Tools & libraries", label: "Route 03 · Tools & libraries", card: "The Baiser renderers & tools" },
 ];
 
 window.VVKAMI_PROJECTS = [
@@ -193,6 +193,32 @@ window.VVKAMI_PROJECTS = [
       "Next star to pull down from the sky: the PS3's RSX. Today it clears, copies and flips. The plan lists the rest.",
     nextEpisode: "The PS3's RSX. Today it clears, copies and flips finished frames. Shapes, textures and the game's shaders come next.",
     tags: ["PS3", "RSX", "ps3recomp"],
+  },
+  {
+    id: "baiserkit",
+    name: "BaiserKit",
+    plate: "道具箱",
+    kicker: "OFFLINE TOOLBOX",
+    path: "baiser",
+    status: "Active",
+    language: "JavaScript",
+    platforms: ["Windows", "Command line"],
+    repoUrl: "https://github.com/vVKamiVv/BaiserKit",
+    docsUrl: null,
+    preview: {
+      src: "./previews/baiserkit.jpg",
+      width: 1200,
+      height: 794,
+      ratio: "1360 / 900",
+      spec: "App window · 1360×900",
+      alt: "BaiserKit's home page: a box to drop a file into, tools to start with, and the list of categories.",
+      caption: "The home page: drop a file to start",
+    },
+    summary:
+      "More than 500 tools for images, PDFs, data, code, text, sound and video in one Windows app. It blocks all of its own internet connections, so your files stay on your PC. The idea and much of the tool list come from the website Jellykit; the code and design are its own.",
+    vnLine:
+      "Drop a file on it and it shows the tools that can open it. It never goes online, so nothing you open leaves your PC.",
+    tags: ["Toolbox", "Offline", "Electron"],
   },
 ];
 
