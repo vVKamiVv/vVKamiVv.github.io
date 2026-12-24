@@ -857,7 +857,7 @@ h1, h2, h3 { text-wrap: balance; }
   -webkit-backdrop-filter: var(--glass);
   backdrop-filter: var(--glass);
   border: 1.5px solid var(--border);
-  padding: 1.6rem 1.5rem 1.75rem;
+  padding: 1.6rem 3.4rem 1.75rem 1.5rem; /* right: room for the lines' outer lanes */
   display: flex;
   flex-direction: column;
   gap: 3.2rem;
@@ -1504,12 +1504,13 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
   .record-card { padding: 1.75rem 1.9rem 1.5rem; }
   .record-card h3 { font-size: 1.9rem; }
   .dossier-panel { padding: 1.6rem 1.7rem; }
-  /* nine records sit three to a row, so no row is left half empty */
+  /* three to a row; a last record left alone takes the whole row */
   .compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+  .grid-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
   .grid-card { padding: 1.3rem 1.35rem; }
 
   /* Constellation: the stars may be wider, and the tiers stand further apart. */
-  .trace-board { padding: 2.2rem 2.2rem 2.4rem; gap: 4rem; }
+  .trace-board { padding: 2.2rem 3.4rem 2.4rem 2.2rem; gap: 4rem; }
   .trace-tier { grid-template-columns: 11rem minmax(0, 1fr); }
   .trace-nodes { gap: 2rem 2.4rem; }
   .trace-node { flex-basis: 13rem; max-width: 30rem; padding: 0.95rem 1.2rem 1rem 1.1rem; }

@@ -220,6 +220,23 @@ window.VVKAMI_PROJECTS = [
       "Drop a file on it and it shows the tools that can open it. It never goes online, so nothing you open leaves your PC.",
     tags: ["Toolbox", "Offline", "Electron"],
   },
+  {
+    id: "baiser-music-player",
+    name: "BaiserMusicPlayer",
+    plate: "音楽",
+    kicker: "MUSIC PLAYER",
+    path: "baiser",
+    status: "Early stage",
+    language: "TypeScript",
+    platforms: ["Windows"],
+    repoUrl: "https://github.com/vVKamiVv/BaiserMusicPlayer",
+    docsUrl: null,
+    summary:
+      "A YouTube Music desktop app for Windows, based on Pear Desktop. It adds a settings window with search, a mini player, equal volume for all songs and a sleep timer. Made mostly for personal use. Most of the credit goes to Pear Desktop's creators and the authors of the pull requests it includes.",
+    vnLine:
+      "Pear Desktop underneath, plus many changes people proposed to it. CREDITS.md in the repository names them all.",
+    tags: ["YouTube Music", "Pear Desktop", "Electron"],
+  },
 ];
 
 /**
@@ -262,6 +279,13 @@ window.VVKAMI_UPSTREAM = [
     url: "https://github.com/fearkov/3dsrecomp",
     vnLine: "Not mine. fearkov's 3DS recompiler and the Zakuro runtime, tracked through forks with fixes found in Persona Q.",
   },
+  {
+    id: "pear-desktop",
+    name: "Pear Desktop",
+    note: "YouTube Music app · th-ch",
+    url: "https://github.com/pear-devs/pear-desktop",
+    vnLine: "Not mine. The YouTube Music app by th-ch and its contributors, which BaiserMusicPlayer is based on.",
+  },
 ];
 
 /**
@@ -273,11 +297,11 @@ window.VVKAMI_UPSTREAM = [
  */
 window.VVKAMI_TRACES = {
   tiers: [
-    { label: "Layer 00 · Foundations, not mine", nodes: ["psprecomp", "sdl3-gpu", "ps3recomp", "shin", "3dsrecomp-zakuro"] },
+    { label: "Layer 00 · Foundations, not mine", nodes: ["psprecomp", "sdl3-gpu", "ps3recomp", "shin", "3dsrecomp-zakuro", "pear-desktop"] },
     { label: "Layer 01 · GPU renderers", nodes: ["baiser-portable-renderer", "baiser-rsx-renderer"] },
     {
-      label: "Layer 02 · Engines & native ports",
-      nodes: ["persona-psp-recomp", "baiser-portable-ge", "open-catbox-project", "new-persona-3d"],
+      label: "Layer 02 · Engines, native ports & apps",
+      nodes: ["persona-psp-recomp", "baiser-portable-ge", "open-catbox-project", "new-persona-3d", "baiser-music-player"],
     },
   ],
   edges: [
@@ -289,6 +313,7 @@ window.VVKAMI_TRACES = {
     { from: "psprecomp", to: "baiser-portable-ge", kind: "base", verb: "origin of", verbBack: "lifted from" },
     { from: "shin", to: "open-catbox-project", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "3dsrecomp-zakuro", to: "new-persona-3d", kind: "base", verb: "foundation of", verbBack: "built on" },
+    { from: "pear-desktop", to: "baiser-music-player", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "baiser-portable-renderer", to: "persona-psp-recomp", kind: "runs", verb: "draws", verbBack: "drawn by" },
     { from: "baiser-portable-renderer", to: "baiser-portable-ge", kind: "runs", verb: "GPU backend for", verbBack: "drawn by" },
     { from: "baiser-portable-renderer", to: "baiser-rsx-renderer", kind: "sibling", verb: "PS3 sibling", verbBack: "PSP sibling" },
@@ -300,6 +325,7 @@ window.VVKAMI_TRACES = {
     "persona-psp-recomp": "SMT: Persona (PSP)",
     "open-catbox-project": "Umineko Saku · built on shin",
     "new-persona-3d": "Persona Q / Q2 (3DS)",
+    "baiser-music-player": "YouTube Music · early stage",
   },
 };
 
