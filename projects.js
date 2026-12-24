@@ -64,6 +64,15 @@ window.VVKAMI_PROJECTS = [
     platforms: ["Windows", "Ollama", "22 engines"],
     repoUrl: "https://github.com/vVKamiVv/Kidoku",
     docsUrl: null,
+    preview: {
+      src: "./previews/kidoku.jpg",
+      width: 1200,
+      height: 698,
+      ratio: "1100 / 640",
+      spec: "App window · 1100×640",
+      alt: "Kidoku's window under a pixel-art night sky: the game folder on the left, a log styled like a forum thread on the right, and a pink Translate button below.",
+      caption: "The start screen, with a game folder picked",
+    },
     summary:
       "Translates Japanese visual novels on your own PC with local models through Ollama. Text never leaves your machine. Reads 22 engines, among them KiriKiri, BGI, RealLive and Malie.",
     vnLine:
