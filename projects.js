@@ -231,6 +231,15 @@ window.VVKAMI_PROJECTS = [
     platforms: ["Windows"],
     repoUrl: "https://github.com/vVKamiVv/BaiserMusicPlayer",
     docsUrl: null,
+    preview: {
+      src: "./previews/baiser-music-player.jpg",
+      width: 1200,
+      height: 794,
+      ratio: "1360 / 900",
+      spec: "App window · 1360×900",
+      alt: "BaiserMusicPlayer in its dark theme with gold and magenta: a song's cover in the middle, the queue beside it and the player bar below.",
+      caption: "UNDEAD by YOASOBI, in the Baiser Nocturne theme",
+    },
     summary:
       "A YouTube Music desktop app for Windows, based on Pear Desktop. It adds a settings window with search, a mini player, equal volume for all songs and a sleep timer. Made mostly for personal use. Most of the credit goes to Pear Desktop's creators and the authors of the pull requests it includes.",
     vnLine:
