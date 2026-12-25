@@ -9,8 +9,9 @@
    Rules the page keeps:
    - One marker: the four-point star (--star). No dots or diamonds.
    - Route colours come from the sky: gold motes, white stars, magenta motes.
-   - Two entrances only: WIPE (a clip-path cut on --ease-cut) for cards,
-     RISE for text. Everything else that moves is ambient (reel, flow, caret).
+   - Three entrances only: WIPE (a cut along a slant) for cards and titles,
+     RISE for text, STAMP for kanji. Everything else that moves is ambient
+     (reel, flow, caret) or a spark of the four-point star (page-fx.js).
    - Mono capitals are for HUD chrome only: nav, VN controls, numbers.
    ========================================================================== */
 :root,
@@ -52,6 +53,8 @@
   --sans: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --ease-cut: cubic-bezier(1, 0, 0.7, 1); /* the hard title-card cut */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slant: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
   --star: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
 
@@ -97,7 +100,8 @@
 /* The type grows with the window past 1440px (16px there, 18px at 1920, 19px from about 2200),
    so a large monitor gets a larger page instead of a wider margin. Below 1440px it is the
    reader's own size, untouched. */
-html { font-size: clamp(100%, 62.5% + 0.41666vw, 118.75%); scroll-behavior: smooth; scroll-padding-top: 5.5rem; scroll-padding-bottom: 9.5rem; }
+html { font-size: clamp(100%, 62.5% + 0.41666vw, 118.75%); scroll-behavior: smooth; scroll-padding-top: 5.5rem; scroll-padding-bottom: 9.5rem; scrollbar-color: color-mix(in srgb, var(--accent-2) 45%, var(--bg)) var(--bg); }
+::selection { background: var(--accent); color: #fff; }
 html:has(body.hud-hidden) { scroll-padding-bottom: 1rem; }
 [data-motion="reduced"] { scroll-behavior: auto; }
 
@@ -153,6 +157,18 @@ h1, h2, h3 { text-wrap: balance; }
   z-index: 0;
   pointer-events: none;
 }
+
+/* Sparks, comets and cuts over everything but the terminal */
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+  view-transition-name: fx;
+}
+html.sos-open #fx { visibility: hidden; }
 
 /* ---------- Top HUD ---------- */
 .hud-top {
@@ -308,10 +324,13 @@ h1, h2, h3 { text-wrap: balance; }
   color: inherit;
   cursor: pointer;
 }
-.quote-count:hover .count:not(.lit) { color: var(--text); }
+.quote-count:hover .count:not(.lit) { color: var(--ink); }
 .hero-quote .count,
 .hero-quote .quote-fall { transition: color 0.2s ease, text-shadow 0.2s ease; }
 .hero-quote .count.lit { color: var(--accent-2); text-shadow: 0 0 14px color-mix(in srgb, var(--accent-2) 60%, transparent); }
+.hero-quote .count { display: inline-block; }
+.hero-quote .count.lit { animation: count-in 0.3s var(--ease-out); }
+@keyframes count-in { 0% { transform: scale(1.7) rotate(-4deg); } }
 .hero-quote.fallen .count,
 .hero-quote.fallen .quote-fall { color: var(--accent-text); text-shadow: none; }
 [data-skin="paper"] .hero-quote .count.lit { color: var(--accent); text-shadow: none; }
@@ -327,6 +346,10 @@ h1, h2, h3 { text-wrap: balance; }
   overflow-wrap: anywhere;
 }
 .hero-accent { color: var(--accent); }
+/* the headline in slices, while page-fx.js takes it apart and puts it back */
+.cutline { position: relative; display: inline-block; max-width: 100%; }
+.cutline.slicing .whole { opacity: 0; }
+.slice { position: absolute; inset: 0; pointer-events: none; }
 .hero-desc { margin: 0 0 1.5rem; color: var(--muted); max-width: 58ch; }
 .hero-desc strong { color: var(--ink); font-weight: 600; }
 
@@ -357,10 +380,22 @@ h1, h2, h3 { text-wrap: balance; }
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .choice-count { color: var(--muted); font-size: 0.7rem; white-space: nowrap; }
+/* the choice under the cursor is filled along a slant */
+.vn-choice { position: relative; overflow: hidden; }
+.vn-choice > * { position: relative; }
+.vn-choice::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 0 0, -24px 100%, -24px 100%);
+  transition: clip-path 0.26s var(--ease-out);
+}
+.vn-choice:hover::before,
+.vn-choice:focus-visible::before { clip-path: polygon(0 0, calc(100% + 24px) 0, 100% 100%, -24px 100%); }
 .vn-choice:hover,
 .vn-choice:focus-visible {
   transform: translateX(6px);
-  background: var(--accent);
   border-color: var(--accent);
   color: #fff;
 }
@@ -408,6 +443,8 @@ h1, h2, h3 { text-wrap: balance; }
   text-decoration: none;
   transition: border-color 0.14s, background 0.14s;
 }
+.live-sites .go { transition: translate 0.2s var(--ease-out); }
+.live-sites a:hover .go { translate: 4px 0; }
 .live-sites a:hover { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .live-sites strong { font-size: 0.9rem; font-weight: 600; overflow-wrap: anywhere; }
 .live-sites .go { grid-row: span 2; align-self: center; font-family: var(--mono); color: var(--accent-2); }
@@ -458,7 +495,7 @@ h1, h2, h3 { text-wrap: balance; }
 .reel-item::after { content: ""; width: 9px; height: 9px; background: var(--arc); clip-path: var(--star); }
 
 /* ---------- Sections ---------- */
-.section { margin-bottom: 3.25rem; scroll-margin-top: 5.25rem; }
+.section { margin-bottom: 3.25rem; scroll-margin-top: 0.5rem; } /* on top of the page's scroll-padding */
 .section-bar {
   display: flex;
   justify-content: space-between;
@@ -555,10 +592,14 @@ h1, h2, h3 { text-wrap: balance; }
 /* ---------- Mode A: the data bank ---------- */
 .databank-grid {
   display: grid;
-  grid-template-columns: 17.75rem minmax(0, 1.3fr) minmax(0, 0.95fr);
+  grid-template-columns: 17.75rem minmax(0, 1.45fr) minmax(0, 1fr);
   gap: 1.15rem;
   align-items: stretch;
 }
+.databank-grid { position: relative; }
+/* the record that was open, under the one being cut in over it */
+.record-card.ghost { position: absolute; z-index: 0; pointer-events: none; animation: sink 0.44s ease-in forwards; }
+@keyframes sink { to { filter: brightness(0.35); } }
 .databank-grid[hidden],
 .compact-grid[hidden] { display: none; }
 
@@ -600,6 +641,7 @@ h1, h2, h3 { text-wrap: balance; }
   border-left-color: var(--arc);
 }
 .project-item button:focus-visible { outline-offset: -2px; }
+.project-item button.read .item-kanji { color: color-mix(in srgb, var(--arc) 88%, transparent); }
 .project-item button::before {
   content: "";
   position: absolute;
@@ -630,9 +672,34 @@ h1, h2, h3 { text-wrap: balance; }
 .item-meta { display: block; font-family: var(--mono); font-size: 0.69rem; color: var(--muted); margin-top: 0.15rem; }
 .live-tag { color: var(--accent-text); }
 
+/* One marker per group: it slides to the choice instead of jumping (page-fx.js places it). */
+.has-slide { position: relative; }
+.slide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--arc);
+  transition: translate 0.34s var(--ease-out), width 0.34s var(--ease-out), height 0.34s var(--ease-out), border-color 0.34s;
+}
+.slide[hidden] { display: none; }
+.has-slide .project-list { position: relative; z-index: 1; }
+.rail.has-slide { overflow: hidden; }
+.has-slide .project-item button[aria-current="true"] { background: transparent; border-color: transparent; }
+.path-bar.has-slide .slide { background: color-mix(in srgb, var(--accent) 18%, transparent); border: 1px solid var(--accent-2); box-shadow: inset 0 -2px 0 var(--accent); }
+.path-bar.has-slide .path-tab { position: relative; }
+.path-bar.has-slide .path-tab[aria-pressed="true"] { background: transparent; border-color: transparent; box-shadow: none; }
+.seg.has-slide .slide { background: var(--btn-bg); border: 0; }
+.seg.has-slide .seg-btn { position: relative; transition: color 0.2s; }
+.seg.has-slide .seg-btn[aria-pressed="true"] { background: transparent; }
+
 /* Record card */
 .record-card {
   position: relative;
+  z-index: 1;
   min-width: 0;
   padding: 1.4rem 1.5rem 1.2rem;
   background: var(--surface-card);
@@ -788,9 +855,12 @@ h1, h2, h3 { text-wrap: balance; }
 .trace-chip strong { font-weight: 600; overflow-wrap: anywhere; }
 .cta-stack { display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; }
 .btn {
+  position: relative;
+  overflow: hidden;
   display: block;
   text-align: center;
-  padding: 0.7rem 1rem;
+  padding: 0.75rem 1.2rem;
+  clip-path: var(--slant);
   text-decoration: none;
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -802,8 +872,22 @@ h1, h2, h3 { text-wrap: balance; }
   transition: filter 0.14s, background 0.14s;
 }
 .btn:hover { filter: brightness(1.1); }
-.btn--secondary { background: transparent; color: var(--ink); border-color: var(--border); }
-.btn--secondary:hover { filter: none; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.btn:focus-visible { outline: 2px solid var(--btn-text); outline-offset: -5px; }
+/* the slant would cut a border off, so the second button is a pane of the first one's colour */
+.btn--secondary { background: color-mix(in srgb, var(--accent-2) 20%, transparent); color: var(--ink); border-color: transparent; }
+.btn--secondary:hover { filter: none; background: color-mix(in srgb, var(--accent) 32%, transparent); }
+.btn--secondary:focus-visible { outline-color: var(--accent-2); }
+/* a glint crosses it under the pointer */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.55) 50%, transparent 68%);
+  translate: -110% 0;
+  pointer-events: none;
+}
+.btn--secondary::before { opacity: 0.35; }
+.btn:hover::before { translate: 110% 0; transition: translate 0.6s var(--ease-out); }
 
 /* ---------- Mode B: compact grid ---------- */
 .compact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18.75rem, 100%), 1fr)); gap: 1rem; }
@@ -872,6 +956,12 @@ h1, h2, h3 { text-wrap: balance; }
 .trace-board.hot .trace-lines :not(.lit) { opacity: 0.16; }
 .trace-lines path.lit.kind-runs { stroke-dasharray: 10 7; animation: trace-flow 0.9s linear infinite; }
 @keyframes trace-flow { to { stroke-dashoffset: -17; } }
+/* a light running along a line, and the pen that draws the chart when it arrives */
+.trace-lines path.run,
+.trace-board.hot .trace-lines path.run { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.16 1.3; opacity: 1; transition: none; filter: drop-shadow(0 0 4px var(--line-lit)); }
+.trace-lines path.ink { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 1 1; opacity: 1; transition: none; }
+.node-star.ping::before { animation: ping 0.6s var(--ease-out); }
+@keyframes ping { 0% { transform: none; } 30% { transform: scale(2.1) rotate(90deg); background: var(--ink); } 100% { transform: rotate(180deg); } }
 
 .trace-tier {
   position: relative;
@@ -884,9 +974,9 @@ h1, h2, h3 { text-wrap: balance; }
 /* Tier names sit in a gutter the lines never cross. */
 .tier-label { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
 .tier-label b { display: block; color: var(--accent-2); font-weight: 700; }
-.trace-nodes { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.7rem 1.7rem; }
+.trace-nodes { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.7rem 1.35rem; }
 .trace-node {
-  flex: 1 1 180px;
+  flex: 1 1 9.8rem; /* each layer on one row from 1240px on: a star alone in a second row sends its lines around the board */
   max-width: 420px;
   min-width: 0;
   text-align: left;
@@ -920,11 +1010,11 @@ h1, h2, h3 { text-wrap: balance; }
   background: transparent;
   border: 1px dashed var(--border-soft);
   border-top: 1px dashed var(--border-soft);
-  padding-block: 0.55rem 0.6rem;
+  padding: 0.55rem 0.4rem 0.6rem 0.75rem;
 }
-.trace-node--upstream { flex-basis: 150px; }
+.trace-node--upstream { flex-basis: 8.2rem; }
 .trace-node--upstream strong { font-weight: 400; font-size: 0.86rem; }
-.trace-node--upstream strong::after { content: " ↗"; font-family: var(--mono); color: var(--muted); }
+.trace-node--upstream strong::after { content: "\00a0↗"; font-family: var(--mono); color: var(--muted); }
 .trace-node--upstream .node-star { width: 10px; height: 10px; margin: 0 2px; filter: none; opacity: 0.8; }
 .trace-node:hover,
 .trace-node:focus-visible,
@@ -986,6 +1076,14 @@ h1, h2, h3 { text-wrap: balance; }
   text-overflow: ellipsis;
 }
 [data-skin="paper"] .vn-speaker { border-color: var(--hud-name); }
+.vn-speaker.flip { animation: wipe-slant 0.3s var(--ease-out); }
+/* the box opens from its middle line, also when it is brought back */
+.vn-box { animation: box-open 0.32s var(--ease-out); }
+@keyframes box-open { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(-20px); } }
+/* AUTO: how long the record on screen still has */
+.vn-box::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: 3px; height: 2px; background: var(--hud-name); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.vn-box.reading::after { animation: reading var(--read, 4s) linear both; }
+@keyframes reading { to { transform: scaleX(1); } }
 .vn-actions { position: absolute; top: 0.42rem; right: 0.6rem; display: flex; gap: 0.3rem; }
 .vn-actions button {
   background: transparent;
@@ -1126,19 +1224,24 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .chapter-card.active { visibility: visible; }
 /* It arrives as a hard cut and leaves as a wipe. */
-.chapter-card.leaving { animation: wipe-out 0.3s var(--ease-cut) forwards; }
+.chapter-card.leaving { animation: wipe-out 0.36s var(--ease-cut) forwards; }
+.chapter-card.active .chapter-kanji { animation: stamp-in 0.34s var(--ease-cut) backwards; }
+.chapter-card.active .chapter-text { animation: rule-in 0.3s 0.16s var(--ease-out) backwards; }
+.chapter-card.active .chapter-no { animation: wipe-slant 0.4s 0.22s var(--ease-out) backwards; }
+.chapter-card.active .chapter-text strong { animation: wipe-slant 0.5s 0.3s var(--ease-out) backwards; }
+@keyframes rule-in { from { border-left-color: transparent; padding-left: 0; } }
 .chapter-kanji {
   font-family: var(--serif);
   font-weight: 900;
   font-size: clamp(7rem, 26vw, 17rem);
   line-height: 0.9;
-  color: var(--accent);
+  color: var(--arc, var(--accent));
 }
-.chapter-text { display: flex; flex-direction: column; gap: 0.6rem; max-width: 22ch; border-left: 1px solid rgba(244, 241, 234, 0.4); padding-left: clamp(1rem, 3vw, 2.5rem); }
+.chapter-text { display: flex; flex-direction: column; gap: 0.6rem; border-left: 1px solid rgba(244, 241, 234, 0.4); padding-left: clamp(1rem, 3vw, 2.5rem); }
 .chapter-no { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.3em; color: #e5c07b; }
 [data-skin="paper"] .chapter-no,
 [data-skin="paper"] .next-card .section-tag { color: #ef3f47; }
-.chapter-text strong { font-size: clamp(1.4rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-transform: uppercase; }
+.chapter-text strong { max-width: 17ch; text-wrap: balance; font-size: clamp(1.4rem, 3.6vw, 2.6rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-transform: uppercase; }
 
 /* ---------- Next-episode card ---------- */
 .next-card {
@@ -1175,7 +1278,9 @@ h1, h2, h3 { text-wrap: balance; }
 .next-card p { margin: 0; max-width: 60ch; color: rgba(244, 241, 234, 0.72); font-size: 0.95rem; }
 .next-actions { display: flex; flex-direction: column; gap: 0.5rem; min-width: 13.5rem; }
 .next-actions .btn { cursor: pointer; font-family: var(--mono); }
-.next-actions .btn--secondary { color: #f4f1ea; border-color: rgba(244, 241, 234, 0.4); }
+.next-actions .btn--secondary { color: #f4f1ea; background: rgba(244, 241, 234, 0.14); }
+.next-actions .btn--secondary:focus-visible { outline-color: #f4f1ea; }
+.next-actions .btn--secondary:hover { background: color-mix(in srgb, var(--accent) 60%, transparent); }
 
 /* ---------- SOS terminal ----------
    A screen of its own. It covers the viewport, the page behind it is put away, and only
@@ -1429,11 +1534,11 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
   to { clip-path: polygon(0 0, calc(100% - var(--cut-size, 26px)) 0, 100% var(--cut-size, 26px), 100% 100%, 0 100%); }
 }
 @keyframes wipe-cut6 {
-  from { clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%, 0 100%); }
+  from { clip-path: polygon(0 0, 0 0, 0 0, -34% 100%, -34% 100%, -34% calc(100% - 18px)); }
   to { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
 }
 @keyframes wipe-cut6-back {
-  from { clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 100% 100%); }
+  from { clip-path: polygon(134% 0, 134% 0, 134% 18px, 100% 100%, 100% 100%, 100% calc(100% - 18px)); }
   to { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
 }
 @keyframes wipe-box {
@@ -1445,10 +1550,25 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
   to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 }
 @keyframes wipe-out {
-  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  to { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, -30% 100%); }
+  to { clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%); }
+}
+@keyframes wipe-slant {
+  from { clip-path: polygon(-3% -10%, -3% -10%, -16% 110%, -16% 110%); }
+  to { clip-path: polygon(-3% -10%, 118% -10%, 105% 110%, -16% 110%); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes stamp-in {
+  0% { transform: scale(2.2) rotate(-5deg); opacity: 0; }
+  70% { transform: scale(0.95); opacity: 1; animation-timing-function: ease-out; }
+}
+@keyframes slide-in { from { opacity: 0; transform: translateX(-1rem); } }
+/* a window opens from a bright line */
+@keyframes line-open {
+  0% { clip-path: polygon(50% 49.6%, 50% 49.6%, 50% 50.4%, 50% 50.4%); filter: brightness(3); }
+  40% { clip-path: polygon(0 49.6%, 100% 49.6%, 100% 50.4%, 0 50.4%); filter: brightness(3); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
 
 .reveal-ready .reveal:not(.in) { visibility: hidden; }
 @media print { .reveal-ready .reveal:not(.in) { visibility: visible; } }
@@ -1458,10 +1578,115 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
 .record-card.in.wipe { animation-name: wipe-cut6; }
 .in.rise { animation: rise 0.4s ease-out; }
 /* Opening another record: forward cuts in from the left, back from the right. */
-.record-card.cut-fwd, .record-card.in.wipe.cut-fwd { animation: wipe-cut6 0.32s var(--ease-cut); }
-.record-card.cut-back, .record-card.in.wipe.cut-back { animation: wipe-cut6-back 0.32s var(--ease-cut); }
+.record-card.cut-fwd, .record-card.in.wipe.cut-fwd { animation: wipe-cut6 0.38s cubic-bezier(0.55, 0, 0.15, 1); }
+.record-card.cut-back, .record-card.in.wipe.cut-back { animation: wipe-cut6-back 0.38s cubic-bezier(0.55, 0, 0.15, 1); }
 .dossier-panel.cut-fwd > *,
-.dossier-panel.cut-back > * { animation: rise 0.3s ease-out; }
+.dossier-panel.cut-back > * { animation: rise 0.34s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 45ms); }
+.record-card:is(.cut-fwd, .cut-back) .plate-big { animation: stamp-in 0.3s 0.2s var(--ease-cut) backwards; }
+/* the title of a record a star has landed on */
+.record-card h3.lit { animation: lit 0.8s ease-out; }
+@keyframes lit { 0%, 30% { color: var(--arc); text-shadow: 0 0 18px color-mix(in srgb, var(--arc) 70%, transparent); } }
+
+/* What is inside a card comes in after it. page-fx.js puts .arrive on what scrolled into view,
+   and .deal on the data bank when a route is chosen; both leave again when it is over. */
+:is(.badge-row, .cta-stack, .trace-chips, .trace-nodes, .dossier-panel, .project-list, .compact-grid, .backlog-list) > :nth-child(2) { --n: 1; }
+:is(.badge-row, .cta-stack, .trace-chips, .trace-nodes, .dossier-panel, .project-list, .compact-grid, .backlog-list) > :nth-child(3) { --n: 2; }
+:is(.badge-row, .cta-stack, .trace-chips, .trace-nodes, .dossier-panel, .project-list, .compact-grid, .backlog-list) > :nth-child(4) { --n: 3; }
+:is(.badge-row, .cta-stack, .trace-chips, .trace-nodes, .dossier-panel, .project-list, .compact-grid, .backlog-list) > :nth-child(5) { --n: 4; }
+:is(.badge-row, .cta-stack, .trace-chips, .trace-nodes, .dossier-panel, .project-list, .compact-grid, .backlog-list) > :nth-child(6) { --n: 5; }
+:is(.project-list, .compact-grid, .backlog-list) > :nth-child(7) { --n: 6; }
+:is(.project-list, .compact-grid, .backlog-list) > :nth-child(8) { --n: 7; }
+:is(.project-list, .compact-grid, .backlog-list) > :nth-child(9) { --n: 8; }
+:is(.project-list, .compact-grid, .backlog-list) > :nth-child(n + 10) { --n: 9; }
+
+.section-bar.arrive .ep-chip { animation: stamp-in 0.36s 0.1s var(--ease-cut) backwards; }
+.section-bar.arrive h2 { animation: wipe-slant 0.7s 0.22s var(--ease-out) backwards; }
+:is(.rail.arrive, .deal .rail) .project-item { animation: slide-in 0.4s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 38ms + 180ms); }
+:is(.record-card.arrive, .deal .record-card) .record-art { animation: line-open 0.56s 0.3s var(--ease-out) backwards; }
+:is(.record-card.arrive, .deal .record-card) .plate-big { animation: stamp-in 0.34s 0.62s var(--ease-cut) backwards; }
+:is(.record-card.arrive, .deal .record-card) :is(h3, .badge) { animation: rise 0.36s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 35ms + 240ms); }
+:is(.dossier-panel.arrive, .deal .dossier-panel) > * { animation: rise 0.42s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 70ms + 260ms); }
+.compact-grid .grid-card { animation: rise 0.42s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 42ms); }
+.modal-dialog[open] .backlog-list li { animation: slide-in 0.34s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 32ms + 200ms); }
+
+/* the star chart: each layer's stars, while the pen draws the lines between them */
+.trace-board.arrive .trace-tier { --t: 0; }
+.trace-board.arrive .trace-tier:nth-child(3) { --t: 1; }
+.trace-board.arrive .trace-tier:nth-child(4) { --t: 2; }
+.trace-board.arrive .trace-node { animation: wipe-slant 0.5s var(--ease-out) backwards; animation-delay: calc(var(--t) * 300ms + var(--n, 0) * 60ms + 260ms); }
+.trace-board.arrive .node-star::before { animation: star-in 0.6s var(--ease-out) backwards; animation-delay: calc(var(--t) * 300ms + var(--n, 0) * 60ms + 420ms); }
+.trace-board.arrive .tier-label { animation: rise 0.4s var(--ease-out) backwards; animation-delay: calc(var(--t) * 300ms + 200ms); }
+@keyframes star-in { from { transform: scale(0) rotate(-180deg); } 50% { transform: scale(1.9); } }
+
+/* next episode: the four kanji are stamped one after the other */
+.next-kanji b { display: inline-block; font-weight: inherit; }
+.next-kanji b:nth-child(2) { --n: 1; }
+.next-kanji b:nth-child(3) { --n: 2; }
+.next-kanji b:nth-child(4) { --n: 3; }
+.next-card.arrive .next-kanji b { animation: stamp-in 0.32s var(--ease-cut) backwards; animation-delay: calc(var(--n, 0) * 130ms + 380ms); }
+.next-card.arrive h2 { animation: wipe-slant 0.6s 0.7s var(--ease-out) backwards; }
+.next-card.arrive :is(p, .section-tag) { animation: rise 0.4s 0.85s var(--ease-out) backwards; }
+.next-card.arrive .btn { animation: rise 0.4s 1s var(--ease-out) backwards; }
+
+/* ---------- Opening (.dawn, set in the head and gone after a few seconds) ---------- */
+/* what comes after the title waits until app.js has filled it in (.up) */
+.dawn:not(.up) :is(.shell > :not(.title-hero), .vn-hud, .hud-footer) { visibility: hidden; }
+.dawn .title-hero { animation: open-cut5 0.6s var(--ease-out) backwards; }
+@keyframes open-cut5 {
+  0% { clip-path: polygon(50% 49.8%, 50% 49.8%, 50% 49.8%, 50% 50.2%, 50% 50.2%); filter: brightness(3); }
+  45% { clip-path: polygon(0 49.8%, 100% 49.8%, 100% 49.8%, 100% 50.2%, 0 50.2%); filter: brightness(3); }
+  100% { clip-path: polygon(0 0, calc(100% - var(--cut-size, 26px)) 0, 100% var(--cut-size, 26px), 100% 100%, 0 100%); }
+}
+.dawn .hud-top > * { animation: rise 0.5s 0.15s var(--ease-out) backwards; }
+.dawn .kanji-block { animation: stamp-in 0.36s 0.42s var(--ease-cut) backwards; }
+.dawn .episode-tag { animation: rise 0.5s 0.75s var(--ease-out) backwards; }
+.dawn .hero-quote { animation: rise 0.5s 0.45s var(--ease-out) backwards; }
+.dawn .cutline:first-child { animation: wipe-slant 0.55s 0.34s var(--ease-out) backwards; }
+.dawn .hero-desc { animation: rise 0.55s 1.25s var(--ease-out) backwards; }
+.dawn .vn-choice { animation: slide-in 0.45s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 90ms + 1.4s); }
+.vn-choice:nth-child(2) { --n: 1; }
+.vn-choice:nth-child(3) { --n: 2; }
+.dawn .side-label { animation: rise 0.4s 0.7s var(--ease-out) backwards; }
+.dawn .live-sites li { animation: rise 0.45s var(--ease-out) backwards; animation-delay: calc(var(--n, 0) * 90ms + 0.8s); }
+.live-sites li:nth-child(2) { --n: 1; }
+.live-sites li:nth-child(n + 3) { --n: 2; }
+.dawn .telemetry-cell { animation: rise 0.45s 1.1s var(--ease-out) backwards; }
+.dawn .vn-hud .vn-box { animation: box-open 0.42s 0.9s var(--ease-out) backwards; }
+
+/* ---------- Cuts (page-fx.js: leap, reskin) ----------
+   A far part of the page, or the page in its other theme, is cut in over the one you see. */
+html.reskin * { transition: none !important; }
+html.leap .hud-top { view-transition-name: top; }
+html.leap .vn-hud { view-transition-name: vn; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation: none; }
+::view-transition-old(*),
+::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(fx),
+::view-transition-old(top),
+::view-transition-old(vn) { display: none; }
+.section:focus { outline: none; }
+
+/* ---------- What stands over the page for a moment ----------
+   .fell: the vow on title cards, before the stars fall. .stamp: every record read. */
+.stamp, .fell { position: fixed; inset: 0; z-index: 97; pointer-events: none; overflow: clip; }
+.stamp { display: grid; place-content: center; justify-items: center; gap: 1rem; }
+.stamp::before { content: ""; position: absolute; inset: 14% -4%; background: rgba(5, 6, 11, 0.93); clip-path: polygon(0 9%, 100% 0, 100% 91%, 0 100%); animation: band 1.9s linear both; }
+.stamp b { position: relative; color: #e5c07b; font: 900 min(48vh, 40vw)/1.05 var(--serif); letter-spacing: -0.05em; white-space: nowrap; animation: stamp 1.9s linear both; }
+[data-skin="paper"] .stamp b { color: #ef3f47; }
+.stamp span { position: relative; padding-inline: 1.5rem; text-align: center; color: #eef1f8; font: 700 clamp(1rem, 1.7vw, 1.5rem)/1.3 var(--sans); animation: caption 1.9s linear both; }
+@keyframes band { 0% { transform: scaleY(0); animation-timing-function: var(--ease-out); } 16%, 82% { transform: none; animation-timing-function: var(--ease-cut); } 100% { transform: scaleY(0); } }
+@keyframes stamp { 0% { transform: scale(2.7); opacity: 0; animation-timing-function: var(--ease-cut); } 14% { transform: scale(0.96); opacity: 1; animation-timing-function: ease-out; } 20%, 78% { transform: none; opacity: 1; } 90%, 100% { transform: scale(0.97); opacity: 0; } }
+@keyframes caption { 0%, 16% { transform: translateY(1.2rem); opacity: 0; animation-timing-function: var(--ease-out); } 28%, 78% { transform: none; opacity: 1; } 88%, 100% { opacity: 0; } }
+.fell b { position: absolute; white-space: nowrap; font: 700 clamp(1.7rem, 5.6vw, 6rem)/1 var(--sans); letter-spacing: -0.035em; padding: 0.42em 1.1em 0.46em; animation: 3.7s linear both; }
+.fell b:nth-child(1) { left: -1rem; top: 20%; background: #05060b; color: #eef1f8; animation-name: vow-1; }
+.fell b:nth-child(2) { right: -1rem; top: 36%; background: #c0205d; color: #fff; animation-name: vow-2; }
+.fell b:nth-child(3) { left: 0; right: 0; top: 53%; padding: 0.12em 0 0.2em; text-align: center; background: #05060b; color: #e5c07b; font-size: clamp(5rem, 19vw, 20rem); animation-name: vow-3; }
+[data-skin="paper"] .fell b:nth-child(2) { background: #c81d25; }
+[data-skin="paper"] .fell b:nth-child(3) { color: #ef3f47; }
+@keyframes vow-1 { 0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); animation-timing-function: var(--ease-out); } 9%, 84% { clip-path: polygon(0 0, 100% 0, calc(100% - 0.5em) 100%, 0 100%); animation-timing-function: var(--ease-cut); } 91%, 100% { clip-path: polygon(100% 0, 100% 0, calc(100% - 0.5em) 100%, calc(100% - 0.5em) 100%); } }
+@keyframes vow-2 { 0%, 17% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); animation-timing-function: var(--ease-out); } 27%, 86% { clip-path: polygon(0.5em 0, 100% 0, 100% 100%, 0 100%); animation-timing-function: var(--ease-cut); } 93%, 100% { clip-path: polygon(0.5em 0, 0.5em 0, 0 100%, 0 100%); } }
+@keyframes vow-3 { 0%, 41% { clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%); animation-timing-function: var(--ease-cut); } 47%, 88% { clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%); animation-timing-function: var(--ease-cut); } 95%, 100% { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); } }
 
 /* ---------- Footer ---------- */
 .hud-footer {
@@ -1485,6 +1710,11 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
 .footer-links a:hover { color: var(--accent-text); text-decoration: underline; }
 .footer-note { grid-column: 1 / -1; margin: 0; font-family: var(--mono); font-size: 0.72rem; }
 
+/* Three records to a row from here on; a last one left alone takes the whole row. */
+@media (min-width: 62.5rem) {
+  .grid-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+}
+
 /* ---------- Wide screens ----------
    Past 1500px the page stops being a 1240px column in the middle of the sky: the shell
    follows the window, and each section spends the extra room instead of stretching. */
@@ -1504,17 +1734,15 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
   .record-card { padding: 1.75rem 1.9rem 1.5rem; }
   .record-card h3 { font-size: 1.9rem; }
   .dossier-panel { padding: 1.6rem 1.7rem; }
-  /* three to a row; a last record left alone takes the whole row */
   .compact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
-  .grid-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
   .grid-card { padding: 1.3rem 1.35rem; }
 
   /* Constellation: the stars may be wider, and the tiers stand further apart. */
   .trace-board { padding: 2.2rem 3.4rem 2.4rem 2.2rem; gap: 4rem; }
   .trace-tier { grid-template-columns: 11rem minmax(0, 1fr); }
-  .trace-nodes { gap: 2rem 2.4rem; }
-  .trace-node { flex-basis: 13rem; max-width: 30rem; padding: 0.95rem 1.2rem 1rem 1.1rem; }
-  .trace-node--upstream { flex-basis: 11rem; }
+  .trace-nodes { gap: 2rem 1.6rem; }
+  .trace-node { flex-basis: 9.6rem; max-width: 30rem; padding: 0.95rem 1.2rem 1rem 1.1rem; }
+  .trace-node--upstream { flex-basis: 7.6rem; padding-inline: 0.85rem 0.6rem; }
 
   .next-card { padding-block: 2rem; }
   .vn-box { max-width: min(72rem, 62vw); }
@@ -1536,7 +1764,7 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
   .title-hero h1 { font-size: clamp(2.95rem, 2.85vw, 4.4rem); margin-bottom: 1.4rem; }
   .hero-desc { margin-bottom: 0; }
   .vn-choices { grid-column: 2; grid-row: 2 / -1; align-self: center; max-width: none; gap: 0.6rem; }
-  .vn-choice { padding: 0.9rem 1rem 0.9rem 0.9rem; }
+  .vn-choice { padding: 0.9rem 0.8rem 0.9rem 0.9rem; gap: 0.6rem; font-size: 0.77rem; }
   .choice-label { white-space: nowrap; }
   .hero-side { padding-block: 2.75rem; }
 }
@@ -1578,7 +1806,6 @@ html.sos-open .vn-reopen { visibility: hidden; opacity: 0; transition: opacity 0
   .episode-tag { writing-mode: horizontal-tb; }
   .hero-content { padding: 1.3rem 1.1rem 1.5rem; }
   .hero-side { padding: 1.1rem; }
-  .section { scroll-margin-top: 4rem; }
   .section-bar h2 { font-size: 1.9rem; }
   .title-reel { margin-bottom: 2rem; }
   .reel-item { font-size: 1.1rem; }

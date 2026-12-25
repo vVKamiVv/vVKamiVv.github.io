@@ -239,7 +239,7 @@ window.VVKAMI_PROJECTS = [
     language: "TypeScript",
     platforms: ["Windows"],
     repoUrl: "https://github.com/vVKamiVv/BaiserMusicPlayer",
-    docsUrl: null,
+    docsUrl: "https://vvkamivv.github.io/BaiserMusicPlayer/",
     preview: {
       src: "./previews/baiser-music-player.jpg",
       width: 1200,
