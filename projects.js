@@ -63,7 +63,7 @@ window.VVKAMI_PROJECTS = [
     language: "Rust",
     platforms: ["Windows", "Ollama", "22 engines"],
     repoUrl: "https://github.com/vVKamiVv/Kidoku",
-    docsUrl: null,
+    docsUrl: "https://vvkamivv.github.io/Kidoku/",
     preview: {
       src: "./previews/kidoku.jpg",
       width: 1200,
