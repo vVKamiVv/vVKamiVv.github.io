@@ -18,13 +18,22 @@
   <meta name="theme-color" content="#080a12" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e5c07b' d='M32 2l7 23 23 7-23 7-7 23-7-23-23-7 23-7z'/%3E%3C/svg%3E" />
   <script>
-    /* Apply the saved theme before first paint. */
+    /* Apply the saved theme before first paint, and the opening (.dawn) when things may move.
+       The opening takes itself away after a while, so nothing stays hidden if a script is missing. */
     (function () {
+      var root = document.documentElement, t = null, m = null;
       try {
-        var t = localStorage.getItem("vvkami-theme");
-        if (t === "paper" || t === "nocturne") document.documentElement.setAttribute("data-skin", t);
+        t = localStorage.getItem("vvkami-theme");
+        m = localStorage.getItem("vvkami-motion");
       } catch (e) {}
-      document.documentElement.classList.add("js");
+      if (t === "paper" || t === "nocturne") root.setAttribute("data-skin", t);
+      m = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "on");
+      root.setAttribute("data-motion", m);
+      if (m === "on" && location.hash.length < 2) {
+        root.classList.add("dawn");
+        setTimeout(function () { root.classList.remove("dawn"); }, 4500);
+      }
+      root.classList.add("js");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,6 +63,9 @@
       <strong id="chapter-title"></strong>
     </div>
   </div>
+
+  <!-- Sparks, comets and cuts over the page (effects.js, page-fx.js). Empty most of the time. -->
+  <canvas id="fx" aria-hidden="true"></canvas>
 
   <!-- Top HUD -->
   <header class="hud-top">
@@ -90,8 +102,8 @@
           I've decided. I'll make those stars... <span class="quote-fall">Fall~</span>”
         </p>
         <h1 id="hero-title">
-          Games taken apart,<br />
-          rebuilt <span class="hero-accent">native.</span>
+          <span class="cutline"><span class="whole">Games taken apart,</span></span><br />
+          <span class="cutline"><span class="whole">rebuilt <span class="hero-accent">native.</span></span></span>
         </h1>
         <p class="hero-desc">
           <strong>TruEKami</strong> (<code>vVKamiVv</code>) rebuilds console games as native programs: Persona on the PSP
@@ -204,7 +216,7 @@
 
     <!-- 次回予告: the next-episode card -->
     <section id="next-episode" class="next-card" aria-labelledby="next-title" hidden>
-      <span class="next-kanji" lang="ja" aria-hidden="true">次回予告</span>
+      <span class="next-kanji" lang="ja" aria-hidden="true"><span><b>次</b><b>回</b><b>予</b><b>告</b></span></span>
       <div class="next-body">
         <span class="section-tag">NEXT EPISODE</span>
         <h2 id="next-title"></h2>
@@ -318,6 +330,8 @@
 
   <script src="./projects.js"></script>
   <script src="./github-data.js"></script>
+  <script src="./effects.js"></script>
+  <script src="./page-fx.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

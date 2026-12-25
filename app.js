@@ -56,6 +56,8 @@
   };
   const theme = () => (root.getAttribute("data-skin") === "paper" ? "paper" : "nocturne");
   const motionOn = () => state.motion === "on";
+  /* The page's short effects (page-fx.js). Without that file the page does the same things, only still. */
+  const stage = window.HubFx || new Proxy({}, { get: () => (go) => (typeof go === "function" ? go() : 0) });
 
   /* ---------- dates ---------- */
   const dayMs = 86400000;
@@ -97,6 +99,7 @@
     clearInterval(typeTimer);
     typeTimer = 0;
     fullLine = line;
+    if (vnSpeaker.textContent !== speaker) stage.replay(vnSpeaker, "flip", 320);
     vnSpeaker.textContent = speaker;
     if (opts.announce !== false) vnLive.textContent = `${speaker}: ${line}`;
     const perTick = { normal: 1, fast: 3 }[state.speed];
@@ -127,12 +130,21 @@
     if (!autoTimer) return;
     clearTimeout(autoTimer);
     autoTimer = 0;
+    vnBox.classList.remove("reading");
     autoBtn.setAttribute("aria-pressed", "false");
+  }
+  /* The rule under the text fills while a record is up, so you can see when the next one comes. */
+  function readingBar(ms) {
+    vnBox.style.setProperty("--read", `${ms}ms`);
+    vnBox.classList.remove("reading");
+    void vnBox.offsetWidth;
+    vnBox.classList.add("reading");
   }
   function autoStep(i) {
     const list = filtered();
     if (i >= list.length) {
       autoTimer = 0;
+      vnBox.classList.remove("reading");
       autoBtn.setAttribute("aria-pressed", "false");
       speak("TruEKami // Narrator", "That was every record in this route. Pick one, or choose another route.");
       return;
@@ -140,13 +152,13 @@
     selectProject(list[i].id, { auto: true });
     const readTime = 2600 + list[i].vnLine.length * (motionOn() ? 34 : 22);
     autoTimer = setTimeout(() => autoStep(i + 1), readTime);
+    readingBar(readTime);
   }
   autoBtn.addEventListener("click", () => {
     if (autoTimer) return stopAuto();
     autoBtn.setAttribute("aria-pressed", "true");
-    setView("databank");
-    $("archive").scrollIntoView({ behavior: motionOn() ? "smooth" : "auto" });
-    autoTimer = setTimeout(() => autoStep(0), 1);
+    goTo($("archive"), () => setView("databank"));
+    autoTimer = setTimeout(() => autoStep(0), motionOn() ? 420 : 1);
   });
 
   $("vn-advance").addEventListener("click", () => {
@@ -209,11 +221,16 @@
   }
 
   function setTheme(next, announce = true) {
-    root.setAttribute("data-skin", next);
     store.set("vvkami-theme", next);
-    syncControls();
-    sky.refresh();
-    drawEdges();
+    const wear = () => {
+      root.setAttribute("data-skin", next);
+      syncControls();
+      sky.refresh();
+      drawEdges();
+    };
+    // the page of the new theme is cut in over the old one
+    if (next === theme()) wear();
+    else stage.reskin(wear);
     if (announce) {
       speak(
         "SYSTEM // THEME",
@@ -236,8 +253,43 @@
     store.set("vvkami-motion", state.motion);
     syncControls();
     sky.refresh();
-    if (!motionOn()) finishTyping();
+    if (!motionOn()) {
+      finishTyping();
+      stage.hush();
+    }
   }
+
+  /* Go to a part of the page. A far one is cut in, a near one is scrolled to. `change` is what
+     else changes on the way (it hears whether the page is being cut), and `then` runs once the
+     page stands there. */
+  let opening = true; // until the page has started: an address with a record in it opens there at once
+  function goTo(target, change, then, cut = false) {
+    const jump = (behavior, cutting) => {
+      if (change) change(cutting);
+      target.scrollIntoView({ behavior });
+      if (then) then();
+    };
+    const top = target.getBoundingClientRect().top;
+    if (opening || !motionOn()) jump("instant");
+    else if (cut || Math.abs(top) > window.innerHeight * 0.45) stage.leap(() => jump("instant", true), target);
+    else jump("smooth");
+  }
+  document.querySelectorAll('.hud-nav a[href^="#"]').forEach((a) =>
+    a.addEventListener("click", (e) => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (!motionOn() || e.ctrlKey || e.metaKey || e.shiftKey) return; // the browser's own jump
+      e.preventDefault();
+      // before the jump: the browser keeps the place you leave with the address you leave, for Back
+      if (location.hash !== a.getAttribute("href")) {
+        try { history.pushState(null, "", a.getAttribute("href")); } catch (err) { /* sandboxed */ }
+      }
+      goTo(target, null, () => {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true }); // Tab goes on from here
+        stage.replay(target.querySelector(".section-bar"), "arrive", 1400);
+      });
+    })
+  );
 
   $("theme-toggle").addEventListener("click", toggleTheme);
   document.addEventListener("click", (e) => {
@@ -300,13 +352,22 @@
     if (tab) setPath(tab.dataset.path);
   });
 
+  /* Records that have been opened keep their route's kanji lit in the list. */
+  const read = new Set((store.get("vvkami-read") || "").split(",").filter(byId));
+  function markRead(id) {
+    if (read.has(id)) return;
+    read.add(id);
+    store.set("vvkami-read", [...read].join(","));
+    if (read.size === projects.length) setTimeout(() => stage.stamp("全話", `All ${projects.length} records read`), 700);
+  }
+
   function renderRail() {
     const list = filtered();
     if (!list.some((p) => p.id === state.selectedId)) state.selectedId = list[0]?.id || null;
     listEl.innerHTML = list
       .map(
         (p) => `<li class="project-item">
-        <button type="button" data-id="${esc(p.id)}" style="${arcVar(p)}" ${p.id === state.selectedId ? 'aria-current="true"' : ""}>
+        <button type="button"${read.has(p.id) ? ' class="read"' : ""} data-id="${esc(p.id)}" style="${arcVar(p)}" ${p.id === state.selectedId ? 'aria-current="true"' : ""}>
           <span class="item-title">${esc(p.name)}</span>
           <span class="item-meta">${metaLine(p)}${p.docsUrl ? ' · <span class="live-tag">LIVE</span>' : ""}</span>
           <span class="item-kanji" lang="ja" aria-hidden="true">${esc(p.arc.kanji || "")}</span>
@@ -460,9 +521,11 @@
     state.path = next;
     pathBar.querySelectorAll(".path-tab").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.path === next)));
     renderArchive();
+    stage.replay($("databank-view"), "deal", 1100);
   }
 
-  /* The record cuts in from the left when you move forward through the list, from the right when you go back. */
+  /* The record cuts in from the left when you move forward through the list, from the right when you go back.
+     The one it replaces stays under it (stage.ghost) until the cut is through. */
   function cutRecord(dir) {
     if (!motionOn() || !dir) return;
     [recordEl, dossierEl].forEach((el) => {
@@ -476,17 +539,26 @@
     const p = byId(id);
     if (!p) return;
     if (!opts.auto) stopAuto();
-    if (state.path !== "all" && p.path !== state.path) setPath("all");
-    const from = byId(state.selectedId);
-    const dir = !from || from.id === p.id ? "" : p.index < from.index ? "back" : "fwd";
-    state.selectedId = p.id;
-    if (opts.openRecord) setView("databank");
-    renderArchive();
-    cutRecord(dir);
+    markRead(p.id);
+    const open = (cutting) => {
+      if (state.path !== "all" && p.path !== state.path) setPath("all");
+      const from = byId(state.selectedId);
+      const dir = !from || from.id === p.id ? "" : p.index < from.index ? "back" : "fwd";
+      if (dir && !cutting) stage.ghost(recordEl);
+      state.selectedId = p.id;
+      if (opts.openRecord) setView("databank");
+      renderArchive();
+      if (!cutting) cutRecord(dir); // one cut is enough
+    };
+    const landed = () => {
+      if (opts.focus) listEl.querySelector('[aria-current="true"]')?.focus({ preventScroll: true });
+      if (!opening) stage.fly(recordEl.querySelector("h3"), listEl.querySelector('[aria-current="true"]'));
+    };
     if (opts.announce !== false) speakProject(p, opts.prefix);
     try { history.replaceState(null, "", "#" + p.id); } catch (e) { /* sandboxed */ }
-    if (opts.scroll) $("archive").scrollIntoView({ behavior: motionOn() ? "smooth" : "auto" });
-    if (opts.focus) listEl.querySelector('[aria-current="true"]')?.focus({ preventScroll: true });
+    if (opts.scroll) return goTo($("archive"), open, landed, opts.openRecord && state.view === "grid");
+    open();
+    landed();
   }
 
   // Rail: click, hover commentary, arrow keys
@@ -512,7 +584,8 @@
 
   dossierEl.addEventListener("click", (e) => {
     const chip = e.target.closest("button.trace-chip");
-    if (chip) selectProject(chip.dataset.id, { focus: true }); // the chip is redrawn: hand focus to the rail
+    // the chip is redrawn: hand focus to the rail. On a phone the record is further up: go back to it.
+    if (chip) selectProject(chip.dataset.id, { focus: true, scroll: recordEl.getBoundingClientRect().bottom < 160 });
   });
 
   gridEl.addEventListener("click", (e) => {
@@ -537,7 +610,7 @@
       const arc = arcOf(choice.dataset.route);
       const land = () => {
         setPath(arc.path);
-        $("archive").scrollIntoView({ behavior: "auto" });
+        $("archive").scrollIntoView({ behavior: "instant" });
         const n = countIn(arc.path);
         speak("SYSTEM // ROUTE", `${arc.label} selected. ${n} record${n === 1 ? "" : "s"} on file.`);
       };
@@ -546,12 +619,17 @@
       $("chapter-no").textContent = `ROUTE ${arc.no}`;
       $("chapter-title").textContent = arc.card || arc.short;
       chapterCard.classList.remove("leaving");
+      chapterCard.style.setProperty("--arc", `var(--plate-${Number(arc.no)})`);
       chapterCard.classList.add("active"); // a hard cut in
+      stage.chapter(chapterCard);
       clearTimeout(chapterTimer);
       clearTimeout(chapterOut);
       setTimeout(land, 90);
-      chapterOut = setTimeout(() => chapterCard.classList.add("leaving"), 640); // a wipe out
-      chapterTimer = setTimeout(() => chapterCard.classList.remove("active", "leaving"), 960);
+      chapterOut = setTimeout(() => {
+        chapterCard.classList.add("leaving"); // a wipe out, and the records are dealt under it
+        stage.replay($("databank-view"), "deal", 1100);
+      }, 860);
+      chapterTimer = setTimeout(() => chapterCard.classList.remove("active", "leaving"), 1220);
     });
   });
 
@@ -614,6 +692,8 @@
   const nodeEls = {};
   const SVG_NS = "http://www.w3.org/2000/svg";
 
+  /* A long name folds between its words, not inside one: BaiserMusic|Player */
+  const foldable = (name) => esc(name).replace(/([a-z])([A-Z])|-(?=\w)/g, (m, a, b) => (a ? `${a}<wbr>${b}` : "-<wbr>"));
   function renderTraces() {
     TRACES.tiers.forEach((tier) => {
       const wrap = document.createElement("div");
@@ -637,7 +717,7 @@
           el.rel = "noopener";
         }
         el.dataset.node = id;
-        el.innerHTML = `<span class="node-star" aria-hidden="true"></span><strong>${esc((p || up).name)}</strong>
+        el.innerHTML = `<span class="node-star" aria-hidden="true"></span><strong>${foldable((p || up).name)}</strong>
           <small>${esc(p ? TRACES.notes?.[id] || p.kicker : up.note)}</small>`;
         row.appendChild(el);
         nodeEls[id] = el;
@@ -773,6 +853,7 @@
       path.setAttribute("class", `kind-${e.kind}`);
       path.dataset.from = e.from;
       path.dataset.to = e.to;
+      path.dataset.start = p.mode === "row" && b.l < a.l ? b.id : a.id; // the star this line is drawn from
       svg.appendChild(path);
       [[x1, y1], [x2, y2]].forEach(([cx, cy]) => {
         const c = document.createElementNS(SVG_NS, "circle");
@@ -803,8 +884,10 @@
   }
 
   function heat(id) {
+    const other = id !== hotId;
     hotId = id;
     syncTraceState();
+    if (other) stage.lights(svg, id, nodeEls);
   }
   /* Hover and focus previews: kept out of the live region (the node's own name is already read). */
   function speakNode(id) {
@@ -962,17 +1045,21 @@
       const pal = palette();
       const paper = theme() === "paper";
       ctx.clearRect(0, 0, w, h);
+      // depth: scrolling moves the near stars more than the far ones
+      const past = motionOn() ? window.scrollY : 0;
+      const deep = (y, by) => (((y - past * by) % (h || 1)) + h) % (h || 1);
       if (!paper) {
         for (const s of fixed) {
           ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(s.phase + t * s.speed));
           ctx.fillStyle = "#eef1f8";
-          ctx.fillRect(s.x, s.y, s.r, s.r);
+          ctx.fillRect(s.x, deep(s.y, s.r * 0.05), s.r, s.r);
         }
         for (const m of motes) {
           m.y += m.vy * dt;
           if (m.y > h + 4) { m.y = -4; m.x = Math.random() * w; }
           const tail = m.vy * 0.9;
-          const g = ctx.createLinearGradient(m.x, m.y - tail, m.x, m.y);
+          const y = deep(m.y, m.r * 0.08);
+          const g = ctx.createLinearGradient(m.x, y - tail, m.x, y);
           const col = m.second ? pal.b : pal.a;
           g.addColorStop(0, "transparent");
           g.addColorStop(1, col);
@@ -980,13 +1067,13 @@
           ctx.strokeStyle = g;
           ctx.lineWidth = m.r * 0.8;
           ctx.beginPath();
-          ctx.moveTo(m.x, m.y - tail);
-          ctx.lineTo(m.x, m.y);
+          ctx.moveTo(m.x, y - tail);
+          ctx.lineTo(m.x, y);
           ctx.stroke();
           ctx.globalAlpha = 0.8;
           ctx.fillStyle = col;
           ctx.beginPath();
-          ctx.arc(m.x, m.y, m.r, 0, 6.2832);
+          ctx.arc(m.x, y, m.r, 0, 6.2832);
           ctx.fill();
         }
       }
@@ -1091,9 +1178,9 @@
     // with the terminal open the stars come down inside it, and nobody is sent back to the page
     if (!sosTerm.hidden) return starsInside();
     quote.classList.add("fallen");
-    setTimeout(() => quote.classList.remove("fallen"), 4200);
     const line = PROFILE.bio || "I'll make those stars... Fall~";
     if (!motionOn()) {
+      setTimeout(() => quote.classList.remove("fallen"), 4200);
       speak("TruEKami // Magia Baiser", line + " (Motion is reduced, so the sky stays still.)");
       return;
     }
@@ -1106,9 +1193,10 @@
     }, 170);
     setTimeout(() => {
       flashEl.classList.remove("active", "red");
-      sky.shower();
       heroAka(true);
-      setTimeout(() => heroAka(false), 2800);
+      const wait = stage.vow(sky.shower) || 0; // the vow on title cards the first time, then the stars
+      setTimeout(() => heroAka(false), wait + 2800);
+      setTimeout(() => quote.classList.remove("fallen"), wait + 3800);
       speak("TruEKami // Magia Baiser", line);
     }, 360);
   }
@@ -1116,6 +1204,7 @@
   emblem.addEventListener("click", () => {
     clearTimeout(countTimer);
     setCount(count + 1);
+    stage.count(quote.querySelector(`.count[data-n="${Math.min(4, count)}"]`), count);
     if (count >= 4) {
       setTimeout(() => setCount(0), 600);
       makeStarsFall();
@@ -1634,6 +1723,7 @@
       setTimeout(() => off.remove(), 320);
     }
     root.classList.toggle("sos-open", open);
+    if (open) stage.hush(); // the terminal has effects of its own
     sosToggle.setAttribute("aria-expanded", String(open));
     if (open !== was) {
       // the terminal has an address of its own: #terminal opens the page straight into it
@@ -7660,7 +7750,7 @@
   function setupReveals() {
     if (!("IntersectionObserver" in window) || !motionOn()) return;
     const marks = [
-      [".title-hero", "wipe"], [".title-reel", "rise"], [".section-bar", "rise"], [".path-bar", "rise"],
+      [".title-hero:not(.dawn *)", "wipe"], [".title-reel", "rise"], [".section-bar", "rise"], [".path-bar", "rise"],
       [".section-note", "rise"], [".rail", "wipe"], [".record-card", "wipe"], [".dossier-panel", "wipe"],
       [".trace-board", "wipe"], [".next-card", "wipe"],
     ];
@@ -7671,6 +7761,8 @@
           const el = en.target;
           io.unobserve(el);
           el.classList.add("in");
+          stage.replay(el, "arrive", 2200); // what is inside comes in after it, piece by piece
+          if (el === board) stage.ink(svg);
           const done = (ev) => {
             if (ev.target !== el) return;
             el.removeEventListener("animationend", done);
@@ -7701,8 +7793,16 @@
   sky.resize();
   drawEdges();
   setupReveals();
+  stage.slider(document.querySelector(".rail"), listEl, '[aria-current="true"]');
+  stage.slider(pathBar, pathBar, '[aria-pressed="true"]');
+  stage.slider(document.querySelector(".section-actions .seg"), document.querySelector(".section-actions .seg"), '[aria-pressed="true"]');
+  stage.idle(board, svg, nodeEls);
   if (store.get("vvkami-hud") === "hidden") setHudHidden(true);
   speak("TruEKami // Narrator", INTRO[0] || "Welcome.");
   routeFromHash();
+  opening = false;
+  root.classList.add("up");
+  stage.dawn();
+  if (state.selectedId) markRead(state.selectedId);
   refreshFromGitHub();
 })();
