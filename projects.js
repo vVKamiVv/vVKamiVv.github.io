@@ -213,7 +213,7 @@ window.VVKAMI_PROJECTS = [
     language: "JavaScript",
     platforms: ["Windows", "Command line"],
     repoUrl: "https://github.com/vVKamiVv/BaiserKit",
-    docsUrl: null,
+    docsUrl: "https://vvkamivv.github.io/BaiserKit/",
     preview: {
       src: "./previews/baiserkit.jpg",
       width: 1200,
@@ -224,9 +224,9 @@ window.VVKAMI_PROJECTS = [
       caption: "The home page: drop a file to start",
     },
     summary:
-      "More than 500 tools for images, PDFs, data, code, text, sound and video in one Windows app. It blocks all of its own internet connections, so your files stay on your PC. The idea and much of the tool list come from the website Jellykit; the code and design are its own.",
+      "More than 500 tools for images, PDFs, data, code, text, sound and video in one Windows app. None of the tools can go online, so your files stay on your PC. The app itself connects only to update, and only if you tell it to. The idea and much of the tool list come from the website Jellykit; the code and design are its own.",
     vnLine:
-      "Drop a file on it and it shows the tools that can open it. It never goes online, so nothing you open leaves your PC.",
+      "Drop a file on it and it shows the tools that can open it. None of them can go online, so nothing you open leaves your PC.",
     tags: ["Toolbox", "Offline", "Electron"],
   },
   {
