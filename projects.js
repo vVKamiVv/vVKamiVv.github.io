@@ -80,20 +80,22 @@ window.VVKAMI_PROJECTS = [
     tags: ["Visual novel", "Local models", "Slint"],
   },
   {
+    // The id keeps the repository's old name: shared links (#bakemonogatari-portable-research)
+    // and the terminal's `info bakemonogatari` hint depend on it.
     id: "bakemonogatari-portable-research",
-    name: "bakemonogatari-portable-research",
+    name: "kamimashita-engine",
     plate: "化物語",
     kicker: "ENGINE RESEARCH",
     path: "vn-research",
     status: "Research",
     language: "Rust",
     platforms: ["PSP source", "Windows"],
-    repoUrl: "https://github.com/vVKamiVv/bakemonogatari-portable-research",
+    repoUrl: "https://github.com/vVKamiVv/kamimashita-engine",
     docsUrl: null,
     summary:
       "Notes and tools on how Bakemonogatari Portable (PSP, 2012) works, toward a native reimplementation of its engine: the Kamimashita Engine. It already plays the game's battles in a window, read straight from your ISO. No game data included.",
     vnLine:
-      "The engine is called Kamimashita. Every format and battle timing is checked against the PSP's own picture before it counts as done.",
+      "The engine is called Kamimashita. Its scenes, menus and battle timing are compared with the game running in PPSSPP, a PSP emulator.",
     tags: ["Monogatari", "PSP", "File formats"],
   },
   {
