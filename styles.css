@@ -1323,8 +1323,8 @@ h1, h2, h3 { text-wrap: balance; }
   100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 }
 
-.reveal-ready .reveal:not(.in) { visibility: hidden; }
-@media print { .reveal-ready .reveal:not(.in) { visibility: visible; } }
+.reveal-ready .reveal:not(.in) { opacity: 0; } /* not visibility: the Tab key would skip what is inside */
+@media print { .reveal-ready .reveal:not(.in) { opacity: 1; } }
 .in.wipe { animation: wipe-box 0.5s var(--ease-cut); }
 .title-hero.in.wipe,
 .next-card.in.wipe { animation-name: wipe-cut5; }
