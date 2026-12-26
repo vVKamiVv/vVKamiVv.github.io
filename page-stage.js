@@ -136,6 +136,7 @@ window.PageStage = (function () {
     const before = sky.worlds.filter((w) => w !== night);
     const first = !before.length && performance.now() < 4000;
     painted = sky.world(name, { ms: Infinity, fadeIn: first ? 500 : 1100, s: D });
+    if (!painted) return; // the graphics card is away
     painted.print = 1;
     before.concat(night || []).forEach((w) => setTimeout(() => {
       sky.worlds = sky.worlds.filter((v) => v !== w);
@@ -186,7 +187,7 @@ window.PageStage = (function () {
   };
   function run() {
     if (!root.classList.contains("gl-sky") || document.hidden) return rest();
-    Paint.of(picture()).forEach(Paint.fetch);
+    sky.warm(["night", picture()]);
     if (!sky.worlds.length) {
       sky.resize();
       hangSky();
@@ -195,9 +196,18 @@ window.PageStage = (function () {
     }
     sky.start();
   }
+  /* The four stars at once, because the count may start, and the route cards a little later. */
+  let warmed = false;
+  function warmFront() {
+    if (warmed) return;
+    warmed = true;
+    front.warm(["four"]);
+    setTimeout(() => front.warm(Object.values(ROUTES)), 3200);
+  }
   /* app.js asks each time its own sky would start: true means this one is on instead. */
   function takeSky(moving, redraw) {
     again = redraw;
+    if (moving) warmFront();
     root.classList.toggle("gl-sky", !gone && moving && (!paper() || guise() === "elysiae"));
     run();
     return root.classList.contains("gl-sky");
@@ -451,7 +461,8 @@ window.PageStage = (function () {
     frontEl.classList.add("solid");
     card.classList.add("over-stage");
     const set = ROUTES[kanji.textContent];
-    if (set && Paint.of(set).every((n) => front.layer(n))) front.world(set, { ms: 1700, fadeIn: 60, fadeOut: 300 }).print = 1;
+    const scene = set && Paint.of(set).every((n) => front.layer(n)) && front.world(set, { ms: 1700, fadeIn: 60, fadeOut: 300 });
+    if (scene) scene.print = 1;
     const hex = "#" + (arc.match(/\d+/g) || [255, 255, 255]).slice(0, 3).map((v) => Number(v).toString(16).padStart(2, "0")).join("");
     front.form(kanji.textContent, { x, y: y - px * 0.03, size: px, n: Math.round(clamp(px * 2.6, 420, 1100)), s: ["star", "dot", "dot"], px: [5, 13], c: [hex, hex, "#ffffff"], gather: 430, hold: 460, release: 700, burst: 620 });
     later(430, () => {
@@ -460,7 +471,7 @@ window.PageStage = (function () {
     clearTimeout(cardOut);
     cardOut = setTimeout(() => {
       frontEl.classList.add("leaving");
-      setTimeout(() => {
+      cardOut = setTimeout(() => {
         card.classList.remove("over-stage");
         frontEl.classList.remove("solid", "leaving");
         front.worlds = [];
@@ -501,13 +512,14 @@ window.PageStage = (function () {
         if (!on() || !img.isConnected || !img.naturalWidth || !r.width || r.bottom < 0 || r.top > window.innerHeight) return show();
         front.resize();
         const at = { left: r.left, top: Y(r.top), width: r.width, height: r.height };
-        front.words(null, {
+        const playing = front.words(null, {
           shot: front.picture(img, at, tile(r.width)), mode: "stars", out: 0, hold: 1, back: ms, easeBack: "out", hot: paper() ? "#ffffff" : "#ffe6b8", beside: true, onShow: () => {
             show();
             if (!on() || !img.isConnected) return;
             base.replay(art, "glint", 900);
           },
         });
+        if (!playing) show();
       }, wait)
     );
   }
@@ -684,20 +696,18 @@ window.PageStage = (function () {
     front.emit({ s: ["star", "dot", "dot"], n: 1, at: [e.clientX + rnd(-5, 5), Y(e.clientY + rnd(-3, 9))], vx: [-16, 16], vy: [6, 44], g: 30, size: [5, 13], end: 0, life: [450, 1100], fin: 0.1, c: dust, add, twinkle: 0.6, spin: [-120, 120] });
   }, { passive: true });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) hush();
+    if (document.hidden && !inScene) hush(); // a hidden scene waits as it stands
     run();
   });
 
-  sky.warm(["night", picture()]);
   front.keeps = ["four", ...Object.values(ROUTES)].flatMap((n) => Paint.of(n)); // secrets.js clears up after its scenes
-  Paint.of("four").forEach(Paint.fetch); // the count may start at once
-  front.warm(["four"]);
-  setTimeout(() => front.warm(Object.values(ROUTES)), 3200);
 
   /* ==========================================================================
      For secrets.js: a scene over the whole window, and the four stars once more
      ========================================================================== */
+  let inScene = false;
   function openScene() {
+    inScene = true;
     clearTimeout(cardOut);
     front.resize();
     letGo();
@@ -708,6 +718,7 @@ window.PageStage = (function () {
     frontEl.classList.add("solid");
   }
   function closeScene() {
+    inScene = false;
     frontEl.classList.add("leaving");
     clearTimeout(cardOut);
     cardOut = setTimeout(() => {

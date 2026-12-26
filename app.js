@@ -655,7 +655,6 @@
       chapterCard.classList.remove("leaving");
       chapterCard.style.setProperty("--arc", `var(--plate-${Number(arc.no)})`);
       chapterCard.classList.add("active"); // a hard cut in
-      stage.chapter(chapterCard);
       clearTimeout(chapterTimer);
       clearTimeout(chapterOut);
       setTimeout(land, 90);
@@ -664,6 +663,7 @@
         stage.replay($("databank-view"), "deal", 1100);
       }, cardTime);
       chapterTimer = setTimeout(() => chapterCard.classList.remove("active", "leaving"), cardTime + 360);
+      stage.chapter(chapterCard); // last: the card leaves even if its effect fails
     });
   });
 
