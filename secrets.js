@@ -18,6 +18,9 @@
 (function () {
   "use strict";
 
+  /* false: nothing can be found and all five colours are in CONFIG. What a visitor found before stays saved, unread. */
+  const SECRETS_ON = false;
+
   const Hub = window.Hub;
   if (!Hub) return;
   const $ = (id) => document.getElementById(id);
@@ -255,18 +258,18 @@
   const fresh = () => ({ found: [], at: {}, duets: [], cycles: 0, letter: false, unseen: false });
   const S = fresh();
   try {
-    const kept = JSON.parse(store.get(KEY) || "null");
+    const kept = SECRETS_ON && JSON.parse(store.get(KEY) || "null");
     if (kept && Array.isArray(kept.found)) Object.assign(S, kept, { found: kept.found.filter((id) => byId[id]) });
   } catch (e) { /* unreadable: start over */ }
   const keep = () => store.set(KEY, JSON.stringify(S));
   const has = (...ids) => ids.every((id) => S.found.includes(id));
   const seriesOf = (id) => SECRETS.filter((s) => s.of === id);
   const whole = (id) => seriesOf(id).every((s) => has(s.id));
-  const guised = () => Object.keys(SERIES).filter((id) => SERIES[id].guise && whole(id));
+  const guised = () => Object.keys(SERIES).filter((id) => SERIES[id].guise && (!SECRETS_ON || whole(id)));
   const foreign = (id) => new Set(S.found.map((x) => byId[x].of).filter((o) => o !== id && SERIES[o].guise)).size;
   function open(id) {
     const s = byId[id];
-    if (has(id)) return false;
+    if (!SECRETS_ON || has(id)) return false;
     return has(...(s.needs || [])) && (!s.others || foreign(s.of) >= s.others) && (!s.finds || S.found.length >= s.finds) && (!s.all || guised().length === 5);
   }
 
@@ -698,6 +701,7 @@
     window.dispatchEvent(new Event("resize")); // the chart measures its lines again
   }
   Object.entries(CHIPS).forEach(([id, sel]) => {
+    if (!SECRETS_ON) return;
     const c = document.querySelector(sel);
     c.classList.add("aired");
     c.addEventListener("click", () => {
@@ -1291,6 +1295,10 @@
      ========================================================================== */
   function hear(what, data) {
     if (what === "speak") return !data.mine && (Boolean(filming) || (data.announce === false && now() < floor));
+    if (!SECRETS_ON) {
+      if (what === "advance") floor = 0;
+      return false;
+    }
     if (what === "drawn") { misspell(); addLetter(); }
     if (what === "edges") { paintFlames(); return false; }
     if (filming) return what === "nav" || what === "word" || what === "auto-end";
@@ -1475,7 +1483,7 @@
 
   /* ---------- the row in CONFIG that is only there once it has something to offer ---------- */
   const row = el("div", "config-row guise-row");
-  row.innerHTML = `<span id="cfg-guise-label">Colours you found</span><div class="seg" role="group" aria-labelledby="cfg-guise-label"></div>`;
+  row.innerHTML = `<span id="cfg-guise-label">${SECRETS_ON ? "Colours you found" : "Colours"}</span><div class="seg" role="group" aria-labelledby="cfg-guise-label"></div>`;
   row.hidden = true;
   document.querySelector(".config-grid").append(row);
   let offered = "";
