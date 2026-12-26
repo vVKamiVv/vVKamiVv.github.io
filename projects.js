@@ -353,5 +353,5 @@ window.VVKAMI_TRACES = {
 window.VVKAMI_INTRO = [
   "Pick a route, or choose a record and I'll tell you what it is.",
   "AUTO walks through every record. LOG holds the latest commits.",
-  "If you count to four on the emblem up there... well. You'll see.",
+  ...(window.VVKAMI_COUNT ? ["If you count to four on the emblem up there... well. You'll see."] : []),
 ];

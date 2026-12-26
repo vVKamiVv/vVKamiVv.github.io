@@ -201,7 +201,7 @@ window.PageStage = (function () {
   function warmFront() {
     if (warmed) return;
     warmed = true;
-    front.warm(["four"]);
+    if (window.VVKAMI_COUNT) front.warm(["four"]);
     setTimeout(() => front.warm(Object.values(ROUTES)), 3200);
   }
   /* app.js asks each time its own sky would start: true means this one is on instead. */

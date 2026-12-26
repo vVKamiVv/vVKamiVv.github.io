@@ -1245,6 +1245,7 @@
     clearTimeout(countTimer);
     countTimer = setTimeout(() => setCount(0), ms);
   };
+  if (!window.VVKAMI_COUNT) emblem.replaceWith(...emblem.childNodes); // only words then, not a button
   emblem.addEventListener("click", (e) => {
     const word = e.target.closest(".count");
     if (tell("word", word ? Number(word.dataset.n) : 0)) return;
@@ -1265,7 +1266,7 @@
   const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   let konamiAt = 0;
   window.addEventListener("keydown", (e) => {
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+    if (!window.VVKAMI_COUNT || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     konamiAt = key === KONAMI[konamiAt] ? konamiAt + 1 : key === KONAMI[0] ? 1 : 0;
     if (konamiAt < KONAMI.length) return;
