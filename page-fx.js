@@ -1,6 +1,5 @@
 /* TruEKami hub: the short effects on the page. effects.js draws them, app.js says when.
-   All of it is decoration. With motion reduced nothing here runs and nothing waits for it.
-   The terminal has effects of its own: while it is open this file keeps still. */
+   All of it is decoration. With motion reduced nothing here runs and nothing waits for it. */
 window.HubFx = (function () {
   "use strict";
   if (typeof starlight !== "function") return; // effects.js did not load: app.js goes on without effects
@@ -9,7 +8,7 @@ window.HubFx = (function () {
   const $ = (id) => document.getElementById(id);
   const all = (sel, from = document) => [...from.querySelectorAll(sel)];
   const light = starlight($("fx"));
-  const on = () => root.getAttribute("data-motion") === "on" && !document.hidden && !root.classList.contains("sos-open");
+  const on = () => root.getAttribute("data-motion") === "on" && !document.hidden;
   const paper = () => root.getAttribute("data-skin") === "paper";
 
   /* ---------- timing ---------- */
@@ -46,8 +45,9 @@ window.HubFx = (function () {
   }
 
   /* ---------- colours and places ---------- */
-  const NIGHT = () => (paper() ? ["#111114", "#c81d25", "#c81d25"] : ["#e5c07b", "#ffffff", "#f2619a"]);
-  const SPARK = () => (paper() ? "#c81d25" : "#ffffff");
+  const worn = () => window.HubGuise && window.HubGuise(); // the colours a secret has left (secrets.js)
+  const NIGHT = () => (worn() ? [worn().gold, worn().star, worn().hot] : paper() ? ["#111114", "#c81d25", "#c81d25"] : ["#e5c07b", "#ffffff", "#c07bff"]);
+  const SPARK = () => (worn() ? worn().star : paper() ? "#c81d25" : "#ffffff");
   const arcOf = (el) => getComputedStyle(el).getPropertyValue("--arc").trim() || NIGHT()[0];
   const at = (el, x = 0.5, y = 0.5) => {
     const r = el.getBoundingClientRect();
@@ -239,7 +239,7 @@ window.HubFx = (function () {
     }, lock + 190);
     later(lock + 190, () => {
       const accent = two.querySelector(".hero-accent").getBoundingClientRect();
-      const red = paper() ? "#c81d25" : "#f2619a";
+      const red = paper() ? "#c81d25" : "#c07bff";
       hit([accent.right - 4, accent.bottom - accent.height * 0.2], red, { n: 18, r: 60 });
       light.slash(accent.left - 20, accent.bottom - 2, accent.right + 60, accent.bottom - 8, { colour: red, width: 4, life: 0.45 });
     });
@@ -263,9 +263,11 @@ window.HubFx = (function () {
   }
 
   /* ---------- opening ---------- */
-  function dawn() {
+  /* `title` is what the headline does as the page opens. */
+  function dawn(title = () => headline(true)) {
+    root.classList.remove("overture"); // the four stars belong to page-stage.js
     if (!root.classList.contains("dawn")) return;
-    headline(true);
+    title();
     [$("stat-count"), $("stat-stars")].forEach((el) => roll(el, 1500));
     setTimeout(() => root.classList.remove("dawn"), 2600);
   }
@@ -364,7 +366,7 @@ window.HubFx = (function () {
     light.burst(e.clientX, e.clientY, { n: 7, colours, speed: 130 });
     light.drop(e.clientX, e.clientY, { colour, r: 9 });
   });
-  $("hero-title").addEventListener("pointerenter", (e) => e.pointerType === "mouse" && headline(false));
+  $("hero-title").addEventListener("pointerenter", (e) => e.pointerType === "mouse" && !window.PageStage && headline(false)); // page-stage.js has its own
   document.addEventListener("visibilitychange", () => document.hidden && light.clear());
 
   return { on, hush, replay, leap, reskin, fly, ghost, chapter, lights, ink, idle, dawn, count, vow, stamp, slider, hit, at };
