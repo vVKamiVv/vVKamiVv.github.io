@@ -1290,7 +1290,8 @@
   }
 
   function routeFromHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; } // a broken address, such as #%
     if (byId(id)) selectProject(id, { openRecord: true, scroll: true, announce: false });
   }
   window.addEventListener("hashchange", routeFromHash);
