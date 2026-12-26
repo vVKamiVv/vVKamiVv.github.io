@@ -1032,8 +1032,11 @@
     let w = 0, h = 0, raf = 0, last = 0, nextMeteor = 0, showerUntil = 0;
     let fixed = [], motes = [], meteors = [];
     const rand = (a, b) => a + Math.random() * (b - a);
-    const palette = () =>
-      theme() === "paper" ? { a: "#111114", b: "#c81d25" } : { a: "#e5c07b", b: "#8436ff" };
+    const palette = () => {
+      const own = window.HubGuise && window.HubGuise(); // a colour set brings its own (secrets.js)
+      if (own) return { a: own.gold, b: own.hot };
+      return theme() === "paper" ? { a: "#111114", b: "#c81d25" } : { a: "#e5c07b", b: "#8436ff" };
+    };
 
     function seed() {
       const area = (w * h) / 1e6;

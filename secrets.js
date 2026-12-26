@@ -1512,4 +1512,5 @@
   mark();
   misspell();
   addLetter();
+  if (window.HubGuise()) window.dispatchEvent(new Event("resize")); // a still sky was drawn before its colours were known
 })();

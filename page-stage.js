@@ -90,10 +90,11 @@ window.PageStage = (function () {
   }
 
   /* ==========================================================================
-     The sky, only while a colour set is worn: without one the page keeps the stars app.js draws.
+     The painted sky, switched off: every theme keeps the stars app.js draws. With PAINTED_SKY on, a colour set brings its own.
      A painted night (page-worlds.js) that sinks to a town as the page is read, one for each colour set.
      Until its pictures are here, and where they cannot be had, "night" from worlds.js stands in.
      ========================================================================== */
+  const PAINTED_SKY = false;
   const D = [0, 0, 0, 0]; // how far down the page, speed, falling, how far the stars have come down
   const S = [0, 0, 0, 0]; // scroll, streak, red, unused
   const COLOURS = { A: [0.898, 0.753, 0.482], B: [0.518, 0.212, 1] };
@@ -209,7 +210,7 @@ window.PageStage = (function () {
   function takeSky(moving, redraw) {
     again = redraw;
     if (moving) warmFront();
-    root.classList.toggle("gl-sky", !gone && moving && guise() && (!paper() || guise() === "elysiae"));
+    root.classList.toggle("gl-sky", PAINTED_SKY && !gone && moving && guise() && (!paper() || guise() === "elysiae"));
     run();
     return root.classList.contains("gl-sky");
   }
