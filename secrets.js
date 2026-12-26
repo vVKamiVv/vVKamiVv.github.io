@@ -373,7 +373,7 @@
     }
     stand();
     const w = PS.front.world(cut, { ms: Infinity, fadeIn: 1, s: [s, 0, 0, 0], k: (x, t) => clamp(t / len, 0, 1) });
-    if (!w) return;
+    if (!w) { film.classList.add("plain"); return stand(cut, s); } // the graphics card is away
     w.print = 0.97; // flat colour: it hardly glows
     if (still()) { w.t = len * 0.62; w.hold = true; }
     PS.front.worlds = [w];
@@ -547,10 +547,17 @@
       film.classList.remove("leaves");
     }, Hub.motionOn() ? 340 : 0);
     filming = null;
-    if (PS) setTimeout(() => filming || PS.front.tidy(), 2500);
+    if (PS) setTimeout(tidy, 2500);
     quiet = now();
     if (focus && focus.isConnected && focus !== document.body) focus.focus({ preventScroll: true });
     return won;
+  }
+  /* Lets go of the pictures of all scenes, also of those that were skipped before they were drawn. */
+  function tidy() {
+    if (filming) return;
+    PS.front.tidy();
+    const kept = [...PS.front.keeps, ...PS.back.layers.keys()];
+    Paint.drop(Object.values(scenes).flat().flatMap((cut) => Paint.of(cut)).filter((n) => !kept.includes(n)));
   }
   function press() {
     if (!filming) return;
@@ -1189,7 +1196,7 @@
     b.setAttribute("aria-label", "A petal");
     b.style.setProperty("--x", `${rnd(12, 84).toFixed(1)}vw`);
     if (Hub.motionOn()) b.addEventListener("animationend", (e) => e.target === b && b.remove());
-    else setTimeout(() => b.remove(), 14000);
+    setTimeout(() => b.remove(), 14000); // also when motion is switched off while it falls
     b.addEventListener("click", () => { b.remove(); remember(); });
     document.body.append(b);
     near("cyrene");

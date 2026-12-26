@@ -501,10 +501,9 @@
       const names = Paint.of(w.name, w.s[0]);
       const all = names.map((name) => this.layer(name)); // first all of them: making one uses the place of the last
       names.forEach((name, i) => {
-        const tex = all[i];
-        if (!tex || u[`L${i}`] === undefined) return;
+        if (u[`L${i}`] === undefined) return;
         gl.activeTexture(gl.TEXTURE1 + i);
-        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.bindTexture(gl.TEXTURE_2D, all[i] || this.sheetTex); // while a picture is on its way: with none at all, nothing would be drawn
         gl.uniform1i(u[`L${i}`], 1 + i);
         gl.uniform4fv(u[`Q${i}`], window.ART[name]);
       });
