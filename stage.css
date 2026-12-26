@@ -14,14 +14,11 @@
 .gl-sky .trace-board { background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .gl-sky .hero-index { background: color-mix(in srgb, var(--index-bg) 86%, transparent); }
 .gl-sky .hero-index.aka { background: var(--fall); }
-:is(.gl-sky, .still-sky) .section-bar h2 { text-shadow: 0 0 0.35em var(--bg), 0 0 0.9em var(--bg); }
-:is(.gl-sky, .still-sky) :is(.section-note, #trace-solo) { width: fit-content; padding: 0.35rem 0.75rem; background: color-mix(in srgb, var(--bg) 78%, transparent); color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
-:is(.gl-sky, .still-sky) .trace-legend { padding: 0.3rem 0.7rem; background: color-mix(in srgb, var(--bg) 78%, transparent); }
-:is(.gl-sky, .still-sky) .hud-footer { background: color-mix(in srgb, var(--bg) 84%, transparent); }
-:is(.gl-sky, .still-sky) .title-reel { background: color-mix(in srgb, var(--bg) 60%, transparent); }
-/* where nothing may move, or nothing can: the same sky, standing still */
-.still-sky:not([data-guise]) #starfield { background: var(--bg) url("./art/home_still.webp") 50% 100% / cover no-repeat; }
-
+.gl-sky .section-bar h2 { text-shadow: 0 0 0.35em var(--bg), 0 0 0.9em var(--bg); }
+.gl-sky :is(.section-note, #trace-solo) { width: fit-content; padding: 0.35rem 0.75rem; background: color-mix(in srgb, var(--bg) 78%, transparent); color: color-mix(in srgb, var(--ink) 80%, var(--muted)); }
+.gl-sky .trace-legend { padding: 0.3rem 0.7rem; background: color-mix(in srgb, var(--bg) 78%, transparent); }
+.gl-sky .hud-footer { background: color-mix(in srgb, var(--bg) 84%, transparent); }
+.gl-sky .title-reel { background: color-mix(in srgb, var(--bg) 60%, transparent); }
 /* in pieces: the words themselves step aside while the canvas plays with them */
 .in-pieces .whole, h2.in-pieces { opacity: 0; }
 #hero-title.waits .whole, .record-art.waits img { opacity: 0; }

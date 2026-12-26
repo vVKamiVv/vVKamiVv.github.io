@@ -90,7 +90,8 @@ window.PageStage = (function () {
   }
 
   /* ==========================================================================
-     The sky: a painted night (page-worlds.js) that sinks to a town as the page is read, one for each colour set.
+     The sky, only while a colour set is worn: without one the page keeps the stars app.js draws.
+     A painted night (page-worlds.js) that sinks to a town as the page is read, one for each colour set.
      Until its pictures are here, and where they cannot be had, "night" from worlds.js stands in.
      ========================================================================== */
   const D = [0, 0, 0, 0]; // how far down the page, speed, falling, how far the stars have come down
@@ -101,7 +102,7 @@ window.PageStage = (function () {
   let seen = window.scrollY / window.innerHeight;
   const depth = () => clamp(window.scrollY / Math.max(1, root.scrollHeight - window.innerHeight), 0, 1);
   let sunk = depth();
-  const guise = () => (worn() ? root.getAttribute("data-guise") : "");
+  const guise = () => root.getAttribute("data-guise") || ""; // not worn(): the first sky starts before secrets.js is here
   const picture = () => (guise() ? `home_${guise()}` : "home");
   let surge = 0; // how hard everything is rushing by
   let fallen = 0; // how far the whole sky has come down
@@ -208,7 +209,7 @@ window.PageStage = (function () {
   function takeSky(moving, redraw) {
     again = redraw;
     if (moving) warmFront();
-    root.classList.toggle("gl-sky", !gone && moving && (!paper() || guise() === "elysiae"));
+    root.classList.toggle("gl-sky", !gone && moving && guise() && (!paper() || guise() === "elysiae"));
     run();
     return root.classList.contains("gl-sky");
   }

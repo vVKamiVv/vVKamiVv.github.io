@@ -1163,9 +1163,8 @@
       cancelAnimationFrame(raf);
       raf = 0;
       last = 0;
-      // page-stage.js draws a deeper sky where it can: this one stays empty then
+      // page-stage.js paints the sky of a colour set: this one stays empty then
       const deeper = window.PageStage && window.PageStage.sky(motionOn(), refresh);
-      root.classList.toggle("still-sky", !deeper && theme() !== "paper"); // the painted sky, standing still (stage.css)
       if (deeper) return ctx.clearRect(0, 0, w, h);
       if (motionOn() && !document.hidden) {
         nextMeteor = performance.now() + rand(1500, 4000);
@@ -1216,9 +1215,13 @@
   }
 
   function makeStarsFall() {
-    quote.classList.add("fallen");
     tell("fall");
     const line = PROFILE.bio || "I'll make those stars... Fall~";
+    if (!window.VVKAMI_COUNT && motionOn()) {
+      sky.shower();
+      return speak("TruEKami // Magia Baiser", line);
+    }
+    quote.classList.add("fallen");
     if (!motionOn()) {
       setTimeout(() => quote.classList.remove("fallen"), 4200);
       speak("TruEKami // Magia Baiser", line + " (Motion is reduced, so the sky stays still.)");
@@ -1245,13 +1248,12 @@
     clearTimeout(countTimer);
     countTimer = setTimeout(() => setCount(0), ms);
   };
-  if (!window.VVKAMI_COUNT) emblem.replaceWith(...emblem.childNodes); // only words then, not a button
   emblem.addEventListener("click", (e) => {
     const word = e.target.closest(".count");
     if (tell("word", word ? Number(word.dataset.n) : 0)) return;
     clearTimeout(countTimer);
     setCount(count + 1);
-    stage.count(quote.querySelector(`.count[data-n="${Math.min(4, count)}"]`), count);
+    if (window.VVKAMI_COUNT) stage.count(quote.querySelector(`.count[data-n="${Math.min(4, count)}"]`), count);
     if (count >= 4) {
       setTimeout(() => setCount(0), 600);
       makeStarsFall();
