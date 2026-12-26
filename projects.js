@@ -81,7 +81,7 @@ window.VVKAMI_PROJECTS = [
   },
   {
     // The id keeps the repository's old name: shared links (#bakemonogatari-portable-research)
-    // and the terminal's `info bakemonogatari` hint depend on it.
+    // and secrets.js depend on it.
     id: "bakemonogatari-portable-research",
     name: "kamimashita-engine",
     plate: "化物語",
@@ -353,5 +353,5 @@ window.VVKAMI_TRACES = {
 window.VVKAMI_INTRO = [
   "Pick a route, or choose a record and I'll tell you what it is.",
   "AUTO walks through every record. LOG holds the latest commits.",
-  "The key left of 1 opens the terminal. And if you count to four on the emblem up there... well. You'll see.",
+  "If you count to four on the emblem up there... well. You'll see.",
 ];
