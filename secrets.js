@@ -82,7 +82,7 @@
     },
     {
       id: "august", of: "haruhi", kanji: "夏", name: "The last two weeks of August", needs: ["order"],
-      hint: "In that order, let the narrator read all ten records by itself. Then find out what was never finished, and finish it on the 30th.",
+      hint: "In that order, let the narrator read all eleven records by itself. Then find out what was never finished, and finish it on the 30th.",
       scene: [
         { cut: "august.0", say: ["KYON", "The pool, the festival, the cicadas screaming in the trees... I had this creeping feeling I'd lived every second of it before."] },
         { cut: "august.1", num: [15498, 15532], say: ["NAGATO", "This is the 15,532nd time."] },
@@ -739,10 +739,11 @@
   });
 
   /* ---------- the last two weeks of August ---------- */
-  const DAYS = [17, 18, 20, 21, 23, 25, 27, 29, 30, 31];
+  const DAYS = [17, 18, 19, 20, 21, 23, 25, 27, 29, 30, 31];
   const DEJA = [
     ["HARUHI", "Only two weeks left! Pool first—everyone jot down whatever's still on your summer list!"],
     ["KYON", "The pool again. Wait, didn't we just... no, never mind."],
+    ["HARUHI", "Bon Odori tonight, then the pool again tomorrow! Don't anyone dare fall behind!"],
     ["MIKURU", "The festival, the fireworks, the goldfish scooping... I've got the strangest feeling we've done all of this before..."],
     ["ITSUKI", "Cicada catching today. Oddly, I could tell you the exact count beforehand. No idea why."],
     ["HARUHI", "Stargazing tonight! Batting cages tomorrow! Then part-time shifts in those frog suits!"],
@@ -1001,7 +1002,7 @@
 
   /* ---------- the letter ---------- */
   const EPITAPH = [
-    [NEXT || "baiser-rsx-renderer", "On the first twilight, offer the key to the star pulled down last—still silent, unable to draw a single shape."],
+    [NEXT || "baiser-rsx-renderer", "On the first twilight, offer the key to the star pulled down last—already drawing frames, yet still painted in plain white without its textures."],
     ["kidoku", "On the second twilight, the one that reads twenty-two tongues yet never speaks a word of what it read."],
     ["baiserkit", "On the third twilight, the vessel of five hundred hands with not a single wire leading out."],
     ["new-persona-3d", "On the fourth twilight, twin labyrinths sealed behind a single door."],
@@ -1066,7 +1067,7 @@
   /* ---------- red and blue ---------- */
   const MAGIC = {
     order: ["The third chapter leaped to the front of the page without a single hand touching it—MAGIC!", "The chapter marks were pressed in the exact order they aired.", ["The page was printed that way.", "The wind turned the pages."]],
-    august: ["Ten records looped endlessly on their own while not a soul was reading—MAGIC!", "The narrator was left on its own, and something from August 30th was still undone.", ["It was one very long summer.", "The narrator had forgotten them."]],
+    august: ["Eleven records looped endlessly on their own while not a soul was reading—MAGIC!", "The narrator was left on its own, and something from August 30th was still undone.", ["It was one very long summer.", "The narrator had forgotten them."]],
     closed: ["Every drop of colour bled out of the page while nobody even breathed near it—MAGIC!", "Nobody touched the screen, and the talking box was hidden away.", ["Someone had switched the theme.", "The screen had gone to sleep."]],
     snail: ["Two honest links suddenly led nowhere at all—MAGIC!", "Someone kept chasing a snail; the links were never broken.", ["The links had been swapped overnight.", "The page had grown a new chapter."]],
     stutter: ["A title warped three times right under the reader's eyes—MAGIC!", "A girl bit her tongue—and yes, it was on purpose.", ["The spelling had been wrong all year.", "Three people corrected it at once."]],

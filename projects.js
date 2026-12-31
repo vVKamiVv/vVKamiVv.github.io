@@ -142,6 +142,23 @@ window.VVKAMI_PROJECTS = [
     tags: ["Static recomp", "3DS", "Persona Q"],
   },
   {
+    id: "hyperdimension-neptunia",
+    name: "HyperdimensionNeptunia",
+    plate: "ネプテューヌ",
+    kicker: "PS3 RECOMP",
+    path: "recomp",
+    status: "Early stage",
+    language: "C++",
+    platforms: ["Windows", "PS3 source"],
+    repoUrl: "https://github.com/vVKamiVv/HyperdimensionNeptunia",
+    docsUrl: null,
+    summary:
+      "Hyperdimension Neptunia (PlayStation 3, USA) statically recompiled to run natively on Windows, built on ps3recomp and BaiserRSXRenderer. It boots, mounts its archives, decodes the opening movie and renders frames on Direct3D 12, though textures still sample white until texture support lands in BaiserRSXRenderer. You bring your own copy.",
+    vnLine:
+      "First PS3 game on the stack. It boots and renders frames through BaiserRSXRenderer, though textures are still plain white until the renderer gets them.",
+    tags: ["Static recomp", "PS3", "Neptunia"],
+  },
+  {
     id: "baiser-portable-renderer",
     name: "BaiserPortableRenderer",
     plate: "ベーゼ",
@@ -199,10 +216,10 @@ window.VVKAMI_PROJECTS = [
     repoUrl: "https://github.com/vVKamiVv/BaiserRSXRenderer",
     docsUrl: null,
     summary:
-      "The PS3 sibling of BaiserPortableRenderer, for static recompilations built on ps3recomp. It cannot draw a game yet: it clears render targets, keeps them in step with the PS3's memory and shows finished frames. Shapes, textures and shaders come next.",
+      "The PS3 sibling of BaiserPortableRenderer, for static recompilations built on ps3recomp. It clears render targets, keeps them in step with the PS3's memory, translates the game's own shaders and draws shapes on Direct3D 12 and Vulkan—Hyperdimension Neptunia already draws its first frames with it. Textures come next; until then every texture reads as plain white.",
     vnLine:
-      "Next star to pull down from the sky: the PS3's RSX. Today it clears, copies and flips. The plan lists the rest.",
-    nextEpisode: "The PS3's RSX. Today it clears, copies and flips finished frames. Shapes, textures and the game's shaders come next.",
+      "The PS3's RSX, now translating game shaders and drawing shapes. Textures come next—until then, every texture reads as plain white.",
+    nextEpisode: "The PS3's RSX. It now translates game shaders and draws Hyperdimension Neptunia's first frames—textures come next.",
     tags: ["PS3", "RSX", "ps3recomp"],
   },
   {
@@ -321,7 +338,7 @@ window.VVKAMI_TRACES = {
     { label: "Layer 01 · GPU renderers", nodes: ["baiser-portable-renderer", "baiser-rsx-renderer"] },
     {
       label: "Layer 02 · Engines, native ports & apps",
-      nodes: ["persona-psp-recomp", "baiser-portable-ge", "open-catbox-project", "new-persona-3d", "baiser-music-player"],
+      nodes: ["persona-psp-recomp", "baiser-portable-ge", "hyperdimension-neptunia", "open-catbox-project", "new-persona-3d", "baiser-music-player"],
     },
   ],
   edges: [
@@ -331,11 +348,13 @@ window.VVKAMI_TRACES = {
     { from: "ps3recomp", to: "baiser-rsx-renderer", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "psprecomp", to: "persona-psp-recomp", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "psprecomp", to: "baiser-portable-ge", kind: "base", verb: "origin of", verbBack: "lifted from" },
+    { from: "ps3recomp", to: "hyperdimension-neptunia", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "shin", to: "open-catbox-project", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "3dsrecomp-zakuro", to: "new-persona-3d", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "pear-desktop", to: "baiser-music-player", kind: "base", verb: "foundation of", verbBack: "built on" },
     { from: "baiser-portable-renderer", to: "persona-psp-recomp", kind: "runs", verb: "draws", verbBack: "drawn by" },
     { from: "baiser-portable-renderer", to: "baiser-portable-ge", kind: "runs", verb: "GPU backend for", verbBack: "drawn by" },
+    { from: "baiser-rsx-renderer", to: "hyperdimension-neptunia", kind: "runs", verb: "draws", verbBack: "drawn by" },
     { from: "baiser-portable-renderer", to: "baiser-rsx-renderer", kind: "sibling", verb: "PS3 sibling", verbBack: "PSP sibling" },
   ],
   notes: {
@@ -345,6 +364,7 @@ window.VVKAMI_TRACES = {
     "persona-psp-recomp": "SMT: Persona (PSP)",
     "open-catbox-project": "Umineko Saku · built on shin",
     "new-persona-3d": "Persona Q / Q2 (3DS)",
+    "hyperdimension-neptunia": "Hyperdimension Neptunia (PS3)",
     "baiser-music-player": "YouTube Music · early stage",
   },
 };
